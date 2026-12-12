@@ -207,25 +207,49 @@ export default function EducationPage() {
             ))}
           </div>
 
-          {/* ── QUALIFICATIONS CARDS GRID (CHAMFERED STYLE) ── */}
+          {/* ── QUALIFICATIONS CARDS GRID (CHAMFERED RUNNING LIGHT) ── */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-4">
-            {filteredQualifications.map((item) => (
+            {filteredQualifications.map((item, idx) => (
               <div
                 key={item.title}
                 style={{
                   clipPath: "polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 0 100%)",
                 }}
-                className={`group relative rounded-[28px] p-[1.5px] transition-all duration-500 hover:-translate-y-1.5 ${
+                className={`group relative overflow-hidden rounded-[28px] p-[1.5px] transition-transform duration-500 hover:-translate-y-1.5 ${
                   dark
-                    ? "bg-gradient-to-br from-white/15 via-[#9cddfd]/25 to-[#8fd9fc]/75 hover:to-[#a9e0fc] shadow-[0_12px_40px_-15px_rgba(156,221,253,0.2)]"
-                    : "bg-gradient-to-br from-slate-200 via-slate-200 to-purple-400/70 hover:to-purple-500 shadow-lg"
+                    ? "bg-[#9cddfd]/15 shadow-[0_14px_45px_-15px_rgba(156,221,253,0.22)]"
+                    : "bg-slate-200/90 shadow-lg"
                 }`}
               >
+                {/* Continuously running border light beam */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    animationDelay: `${-idx * 1.15}s`,
+                    background: dark
+                      ? "conic-gradient(from 0deg, transparent 0deg, transparent 245deg, rgba(156, 221, 253, 0.25) 285deg, #8fd9fc 318deg, #ffffff 340deg, #a9e0fc 354deg, transparent 360deg)"
+                      : "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgba(56, 189, 248, 0.35) 295deg, #2563eb 330deg, #38bdf8 352deg, transparent 360deg)",
+                  }}
+                  className="pointer-events-none absolute left-1/2 top-1/2 w-[220%] aspect-square border-beam-spin z-0"
+                />
+
+                {/* Soft outer bloom following the running light */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    animationDelay: `${-idx * 1.15}s`,
+                    background: dark
+                      ? "conic-gradient(from 0deg, transparent 0deg, transparent 265deg, rgba(169, 224, 252, 0.7) 330deg, transparent 360deg)"
+                      : "conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(37, 99, 235, 0.45) 330deg, transparent 360deg)",
+                  }}
+                  className="pointer-events-none absolute left-1/2 top-1/2 w-[220%] aspect-square border-beam-spin blur-[6px] opacity-80 z-0"
+                />
+
                 <div
                   style={{
                     clipPath: "polygon(0 0, calc(100% - 45px) 0, 100% 45px, 100% 100%, 0 100%)",
                   }}
-                  className={`h-full rounded-[26.5px] p-5 sm:p-6 flex flex-col justify-between transition-colors duration-500 ${
+                  className={`relative z-10 h-full rounded-[26.5px] p-5 sm:p-6 flex flex-col justify-between transition-colors duration-500 ${
                     dark ? "bg-gradient-to-br from-[#081520] via-[#050d14] to-[#030609]" : "bg-white"
                   }`}
                 >
