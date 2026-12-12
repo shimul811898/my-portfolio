@@ -67,15 +67,15 @@ export function ExpertisePage() {
       <div
         className={`relative transition-colors duration-500 overflow-x-hidden font-sans ${
           isStandalone
-            ? "min-h-screen pt-28 pb-24"
-            : "py-20"
-        } ${
-          dark
-            ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
-            : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
+            ? `min-h-screen pt-28 pb-24 ${
+                dark
+                  ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+                  : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
+              }`
+            : `py-20 bg-transparent ${dark ? "text-slate-100" : "text-slate-900"}`
         }`}
       >
-        {dark && (
+        {dark && isStandalone && (
           <>
             <div
               className="fixed inset-0 pointer-events-none z-0
