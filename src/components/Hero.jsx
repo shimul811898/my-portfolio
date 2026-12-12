@@ -93,9 +93,9 @@ export default function Hero() {
   ];
 
   return (
-    <main className="relative min-h-screen pt-24 lg:pt-20 flex items-center bg-slate-50 dark:bg-slate-950 overflow-hidden transition-colors duration-500">
-      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/10 dark:bg-blue-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-400/10 dark:bg-cyan-500/5 blur-[100px] pointer-events-none" />
+    <main className="relative min-h-screen pt-24 lg:pt-20 flex items-center bg-slate-50 dark:bg-gradient-to-br dark:from-[#040405] dark:via-[#140307] dark:to-[#29070e] overflow-hidden transition-colors duration-500">
+      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/10 dark:bg-red-600/15 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-400/10 dark:bg-rose-600/10 blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
         
@@ -115,7 +115,7 @@ export default function Hero() {
           </div>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            CSE Student & Full-Stack Developer focused on building modern, responsive, and high-performance web applications with clean UI and smooth UX.
+            CST Student & Full-Stack Developer focused on building modern, responsive, and high-performance web applications with clean UI and smooth UX.
           </p>
 
           <div className="flex flex-col sm:flex-row mb-8 items-center justify-center lg:justify-start gap-4 pt-2 ">
@@ -142,7 +142,7 @@ export default function Hero() {
 
         <div className="lg:col-span-5 flex justify-center items-center relative min-h-[440px] sm:min-h-[520px] lg:min-h-[620px]">
           
-          <div className="absolute w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] rounded-full border border-slate-200/60 dark:border-slate-800/50 bg-gradient-to-tr from-slate-100/20 to-white/10 dark:from-slate-900/20 dark:to-slate-800/10 backdrop-blur-[2px] shadow-inner" />
+          <div className="absolute w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] rounded-full border border-slate-200/60 dark:border-red-900/40 bg-gradient-to-tr from-slate-100/20 to-white/10 dark:from-red-950/25 dark:to-black/20 backdrop-blur-[2px] shadow-inner" />
 
           <div className="absolute inset-0 z-20 pointer-events-none">
             {techIcons.map((icon) => (
@@ -169,7 +169,7 @@ export default function Hero() {
             </FloatingTechIcon>
           </div>
 
-          <div className="relative w-[260px] h-[340px] sm:w-[340px] sm:h-[440px] lg:w-[360px] lg:h-[480px] flex items-end justify-center rounded-3xl overflow-hidden bg-gradient-to-b from-slate-100/40 via-slate-50/20 to-transparent dark:from-slate-900/40 dark:via-slate-950/20 border border-white/20 dark:border-slate-800/30 shadow-2xl z-10">
+          <div className="relative w-[260px] h-[340px] sm:w-[340px] sm:h-[440px] lg:w-[360px] lg:h-[480px] flex items-end justify-center rounded-3xl overflow-hidden bg-gradient-to-b from-slate-100/40 via-slate-50/20 to-transparent dark:from-red-950/35 dark:via-black/30 dark:to-transparent border border-white/20 dark:border-red-900/35 shadow-2xl z-10">
             <img
               src="/assest/shimul.png"
               alt="Shimul"

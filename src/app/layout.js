@@ -4,9 +4,9 @@ import VisitorTracker from "@/components/VisitorTracker";
 import HeroToastProvider from "@/components/HeroToastProvider";
 
 export const metadata = {
-  title: "Shimul - CSE Student | Full-Stack Developer Portfolio",
+  title: "Shimul - CST Student | Full-Stack Developer Portfolio",
   description:
-    "Hi, I'm Shimul, a CSE student and passionate full-stack web developer building modern, responsive, and premium digital experiences using React, Next.js, and Tailwind CSS.",
+    "Hi, I'm Shimul, a CST student and passionate full-stack web developer building modern, responsive, and premium digital experiences using React, Next.js, and Tailwind CSS.",
 };
 
 export default function RootLayout({ children }) {
@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
         />
 
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
         />
       </head>
 
-      <body className="min-h-full bg-black text-white antialiased transition-colors duration-300">
+      <body className="min-h-full bg-black text-white font-sans antialiased transition-colors duration-300">
         <ThemeProvider>
           <VisitorTracker />
           <HeroToastProvider />

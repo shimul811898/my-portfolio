@@ -162,7 +162,7 @@ export default function Header() {
       className={`fixed top-0 w-full z-50 transition-all duration-500 border-b
         ${
           scrolled
-            ? "bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-slate-200/50 dark:border-slate-800/50 h-16 shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
+            ? "bg-white/70 dark:bg-gradient-to-r dark:from-[#060203]/85 dark:via-[#140408]/85 dark:to-[#060203]/85 backdrop-blur-xl border-slate-200/50 dark:border-red-900/30 h-16 shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
             : "bg-transparent border-transparent h-20"
         }`}
     >
@@ -397,8 +397,8 @@ export default function Header() {
           }
           ${
             scrolled
-              ? "bg-white/90 dark:bg-slate-950/90 border-slate-200/50 dark:border-slate-800/50"
-              : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800"
+              ? "bg-white/90 dark:bg-gradient-to-b dark:from-[#0a0204]/95 dark:to-[#1a0509]/95 border-slate-200/50 dark:border-red-900/30"
+              : "bg-white dark:bg-gradient-to-b dark:from-[#080204] dark:to-[#160408] border-slate-100 dark:border-red-900/30"
           }`}
       >
         <nav className="px-6 py-6 flex flex-col space-y-2">

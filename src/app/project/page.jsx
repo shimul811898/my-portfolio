@@ -65,7 +65,7 @@ export default function ProjectsPage() {
         }
         ${
           dark
-            ? "bg-[#030712] text-slate-100"
+            ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >
@@ -75,8 +75,8 @@ export default function ProjectsPage() {
               className="fixed inset-0 pointer-events-none z-0
             bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-blue-500/5 blur-[120px]" />
-            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-purple-500/5 blur-[120px]" />
+            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-red-600/10 blur-[120px]" />
+            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-rose-600/10 blur-[120px]" />
           </>
         )}
 
@@ -204,7 +204,7 @@ export default function ProjectsPage() {
                     className={`group relative rounded-3xl border overflow-hidden flex flex-col h-full transition-all duration-500
                     ${
                       dark
-                        ? "border-white/10 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-xl hover:border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+                        ? "border-red-900/25 bg-gradient-to-b from-[#160509]/80 to-[#070204]/90 backdrop-blur-xl hover:border-red-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
                         : "border-slate-200 bg-white hover:border-blue-300 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-500/5"
                     }`}
                   >

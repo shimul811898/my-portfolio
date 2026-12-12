@@ -8,9 +8,12 @@
 @theme {
   --color-primary: #0084FF;
   --color-background-light: #FFFFFF;
-  --color-background-dark: #0f172a;
+  --color-background-dark: #060203;
   
-  --font-display: "Inter", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-default: 0.5rem;
 }
 
@@ -20,7 +23,7 @@
 }
 
 .dark {
-  --background: #0f172a;
+  --background: #060203;
   --foreground: #FFFFFF;
 }
 
@@ -32,7 +35,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Custom Gradients and Animations */
@@ -41,7 +44,7 @@ body {
 }
 
 .dark .hero-gradient {
-  background: linear-gradient(90deg, transparent 65%, #1e293b 65%);
+  background: linear-gradient(90deg, transparent 65%, rgba(127, 29, 29, 0.22) 65%);
 }
 
 @media (max-width: 1024px) {
@@ -77,8 +80,8 @@ body {
 }
 
 .dark .glow-border {
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.12);
 }
 
 .glow-border:hover {
@@ -87,7 +90,8 @@ body {
 }
 
 .dark .glow-border:hover {
-  box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 0 28px rgba(220, 38, 38, 0.24);
 }
 
 .neon-text {
@@ -104,7 +108,7 @@ body {
 }
 
 .dark .card-gradient {
-  background: linear-gradient(145deg, #0d1527 0%, #070d19 100%);
+  background: linear-gradient(145deg, #160508 0%, #070204 100%);
 }
 
 .tech-stack-icon {
@@ -114,8 +118,8 @@ body {
 }
 
 .dark .tech-stack-icon {
-  background: rgba(59, 130, 246, 0.05);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
 .tech-stack-icon:hover {

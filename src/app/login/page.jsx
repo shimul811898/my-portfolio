@@ -144,7 +144,7 @@ export default function LoginPage() {
         className={`min-h-screen pt-28 pb-16 flex items-center justify-center px-4 font-sans transition-colors duration-500
         ${
           dark
-            ? "bg-[#030712] text-slate-100"
+            ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >
@@ -154,8 +154,8 @@ export default function LoginPage() {
               className="fixed inset-0 pointer-events-none z-0
               bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-blue-500/5 blur-[120px]" />
-            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-cyan-500/5 blur-[120px]" />
+            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-red-600/10 blur-[120px]" />
+            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-rose-600/10 blur-[120px]" />
           </>
         )}
 

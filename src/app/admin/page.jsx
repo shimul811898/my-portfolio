@@ -6,6 +6,7 @@ import { authClient, useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import ThemeToggle from "@/components/ThemeToggle";
+import GalleryImagePicker from "@/components/GalleryImagePicker";
 import toast from "@/lib/toast";
 import {
   ShieldCheck,
@@ -378,7 +379,7 @@ export default function AdminPage() {
         className={`min-h-screen pt-24 pb-20 font-sans transition-colors duration-500
         ${
           dark
-            ? "bg-[#030712] text-slate-100"
+            ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >
@@ -802,24 +803,16 @@ export default function AdminPage() {
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-xs font-semibold mb-1">
-                            Image Path or URL
-                          </label>
-                          <input
-                            type="text"
-                            name="image"
-                            value={formData.image}
-                            onChange={handleInputChange}
-                            placeholder="/assest/Medicare.png or https://..."
-                            className={`w-full px-3.5 py-2 rounded-xl text-xs border outline-none
-                            ${
-                              dark
-                                ? "bg-white/5 border-white/10 text-white focus:border-purple-400"
-                                : "bg-slate-50 border-slate-200 text-slate-900 focus:border-purple-600"
-                            }`}
-                          />
-                        </div>
+                        <GalleryImagePicker
+                          label="Project Photo (Gallery or URL)"
+                          value={formData.image}
+                          onChange={(imgValue) =>
+                            setFormData((prev) => ({ ...prev, image: imgValue }))
+                          }
+                          placeholder="/assest/Medicare.png or https://..."
+                          dark={dark}
+                          inputName="image"
+                        />
 
                         <button
                           type="submit"
@@ -1362,24 +1355,16 @@ export default function AdminPage() {
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-xs font-semibold mb-1">
-                            Image Path or URL
-                          </label>
-                          <input
-                            type="text"
-                            name="image"
-                            value={certFormData.image}
-                            onChange={handleCertInputChange}
-                            placeholder="/assest/ph-certificate.png"
-                            className={`w-full px-3.5 py-2 rounded-xl text-xs border outline-none
-                            ${
-                              dark
-                                ? "bg-white/5 border-white/10 text-white focus:border-purple-400"
-                                : "bg-slate-50 border-slate-200 text-slate-900 focus:border-purple-600"
-                            }`}
-                          />
-                        </div>
+                        <GalleryImagePicker
+                          label="Certificate Photo (Gallery or URL)"
+                          value={certFormData.image}
+                          onChange={(imgValue) =>
+                            setCertFormData((prev) => ({ ...prev, image: imgValue }))
+                          }
+                          placeholder="/assest/ph-certificate.png or https://..."
+                          dark={dark}
+                          inputName="image"
+                        />
 
                         <div>
                           <label className="block text-xs font-semibold mb-1">

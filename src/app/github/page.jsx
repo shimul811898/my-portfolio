@@ -133,7 +133,7 @@ export default function GitHubPage() {
           ? "min-h-screen pt-24 pb-20 bg-gradient-to-br" 
           : "py-16 border-t border-slate-200/40 dark:border-slate-800/40"
         }
-        ${dark ? "bg-[#030712] text-slate-100" : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"}`}
+        ${dark ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100" : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"}`}
       >
         {dark && (
           <>
@@ -141,7 +141,7 @@ export default function GitHubPage() {
               bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]
               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
             <div className="fixed inset-0 pointer-events-none z-0
-              bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.12),transparent_50%)]" />
+              bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.14),transparent_50%)]" />
           </>
         )}
 

@@ -65,7 +65,7 @@ export default function AboutPage() {
         </>
       )}
 
-      <main className={`px-4 md:px-8 bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300
+      <main className={`px-4 md:px-8 bg-background-light dark:bg-gradient-to-br dark:from-[#040405] dark:via-[#140307] dark:to-[#29070e] text-slate-900 dark:text-slate-100 transition-colors duration-300
         ${isStandalone
           ? "pt-28 pb-16 min-h-screen"
           : "py-16 border-t border-slate-200/40 dark:border-slate-800/40"
@@ -81,7 +81,7 @@ export default function AboutPage() {
               About Me
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-base leading-relaxed px-4 max-w-xl mx-auto">
-              I’m a CSE student &  Mern Stack  Web Developer passionate about building modern, responsive, and scalable web applications.
+              I’m a CST student & MERN Stack Web Developer passionate about building modern, responsive, and scalable web applications.
             </p>
           </header>
 
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 </h3>
                 <div className="space-y-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                   <p>
-                    I am a passionate Computer Science & Engineering student and   MERN Stack Web Developer focused on building high-quality web applications. I enjoy creating modern UI designs, smooth user experiences, and robust frontend systems.
+                    I am a passionate Computer Science & Technology (CST) student and MERN Stack Web Developer focused on building high-quality web applications. I enjoy creating modern UI designs, smooth user experiences, and robust frontend systems.
                   </p>
                   <p>
                     With a focus on clean components, scalable layouts, and collaborative structure, I love turning creative UI/UX designs into pixel-perfect and highly interactive web products.
