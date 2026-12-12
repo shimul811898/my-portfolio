@@ -1,196 +1,146 @@
 "use client";
+
 import Header from "@/components/Header";
+import ThemeToggle from "@/components/ThemeToggle";
 import { useTheme } from "@/components/ThemeProvider";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
+import {
+  SiJavascript,
+  SiTypescript,
+  SiHtml5,
+  SiCss,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiHeroui,
+  SiShadcnui,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiNpm,
+  SiFigma,
+} from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
 
-export const ExpertisePage = () => {
+const techStack = [
+  { name: "JAVASCRIPT", Icon: SiJavascript, color: "#F7DF1E" },
+  { name: "TYPESCRIPT", Icon: SiTypescript, color: "#3178C6" },
+  { name: "JAVA", Icon: FaJava, color: "#5382A1" },
+  { name: "HTML5", Icon: SiHtml5, color: "#E34F26" },
+  { name: "CSS3", Icon: SiCss, color: "#264DE4" },
+  { name: "REACT", Icon: SiReact, color: "#61DAFB" },
+  { name: "NEXT.JS", Icon: SiNextdotjs, adaptiveColor: true },
+  { name: "TAILWIND", Icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "HEROUI", Icon: SiHeroui, color: "#006FEE" },
+  { name: "SHADCN/UI", Icon: SiShadcnui, adaptiveColor: true },
+  { name: "NODE.JS", Icon: SiNodedotjs, color: "#5FA04E" },
+  { name: "EXPRESS", Icon: SiExpress, adaptiveColor: true },
+  { name: "MONGODB", Icon: SiMongodb, color: "#47A248" },
+  { name: "FIREBASE", Icon: SiFirebase, color: "#FFCA28" },
+  { name: "GIT", Icon: SiGit, color: "#F05032" },
+  { name: "VS CODE", Icon: VscVscode, color: "#007ACC" },
+  { name: "GITHUB", Icon: SiGithub, adaptiveColor: true },
+  { name: "NPM", Icon: SiNpm, color: "#CB3837" },
+  { name: "FIGMA", Icon: SiFigma, color: "#F24E1E" },
+];
+
+export function ExpertisePage() {
   const pathname = usePathname();
   const isStandalone = pathname === "/expertise";
   const { theme } = useTheme();
   const dark = theme === "dark";
 
-  const categories = [
-    {
-      title: "FRONTEND SYSTEMS",
-      level: "LEVEL 01",
-      skills: [
-        { icon: "⚛️", name: "React.js", level: "MASTER" },
-        { icon: "▲", name: "Next.js", level: "ADVANCED" },
-        { icon: "🎨", name: "Tailwind CSS", level: "MASTER" },
-        { icon: "🅱️", name: "Bootstrap", level: "MASTER" },
-        { icon: "✨", name: "HeroUI", level: "MASTER" },
-      ],
-    },
-    {
-      title: "BACKEND SYSTEMS",
-      level: "LEVEL 01",
-      skills: [
-        { icon: "🚀", name: "Node.js", level: "ADVANCED" },
-        { icon: "⚡", name: "Express.js", level: "ADVANCED" },
-        { icon: "🔐", name: "Better Auth", level: "INTERMEDIATE" },
-        { icon: "🗄️", name: "MongoDB", level: "ADVANCED" },
-        { icon: "🔥", name: "Firebase", level: "BASIC" },
-      ],
-    },
-    {
-      title: "PROGRAMMING",
-      level: "LEVEL 02",
-      skills: [
-        { icon: "🐍", name: "Python", level: "ADVANCED" },
-        { icon: "☕", name: "Java", level: "INTERMEDIATE" },
-        { icon: "🟨", name: "JavaScript", level: "ADVANCED" },
-        { icon: "🌐", name: "DOM Manipulation", level: "ADVANCED" },
-        { icon: "🧩", name: "Data Structures & Algorithms", level: "INTERMEDIATE" },
-      ],
-    },
-    {
-      title: "TOOLS & SOFTWARE",
-      level: "LEVEL 01",
-      skills: [
-        { icon: "💻", name: "VS Code", level: "MASTER" },
-        { icon: "🌐", name: "Chrome DevTools", level: "ADVANCED" },
-        { icon: "🐙", name: "Git & GitHub", level: "ADVANCED" },
-        { icon: "📦", name: "npm / yarn", level: "ADVANCED" },
-        { icon: "⚡", name: "Netlify", level: "ADVANCED" },
-        { icon: "🎯", name: "Figma", level: "INTERMEDIATE" },
-      ],
-    },
-  ];
-
   return (
     <div>
-      {isStandalone && <Header />}
-      <div className={`transition-colors duration-500 overflow-x-hidden font-sans
-       ${isStandalone
-          ? "min-h-screen pt-24 pb-20 bg-gradient-to-br"
-          : "py-16 border-t border-slate-200/40 dark:border-slate-800/40"
-        }
-       ${dark ? "bg-[#030712] text-slate-100" : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"}`}
+      {isStandalone && (
+        <>
+          <Header />
+          <ThemeToggle />
+        </>
+      )}
+
+      <div
+        className={`relative transition-colors duration-500 overflow-x-hidden font-sans ${
+          isStandalone
+            ? "min-h-screen pt-28 pb-24"
+            : "py-20 border-t border-slate-200/40 dark:border-slate-800/40"
+        } ${
+          dark
+            ? "bg-[#030712] text-slate-100"
+            : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
+        }`}
       >
         {dark && (
           <>
-            <div className="fixed inset-0 pointer-events-none z-0
-            bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]
-            [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-            <div className="fixed inset-0 pointer-events-none z-0
-            bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.15),transparent_50%)]" />
+            <div
+              className="fixed inset-0 pointer-events-none z-0
+              bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]
+              [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+            />
+            <div
+              className="fixed inset-0 pointer-events-none z-0
+              bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.12),transparent_55%)]"
+            />
           </>
         )}
 
-        <main className="relative max-w-6xl mx-auto px-6 py-16 z-10">
-
-          <section className="mb-16 border-l-4 pl-6 py-2 border-cyan-500 transition-all">
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-none">
-              Technical{" "}
-              <span className={`bg-clip-text text-transparent bg-gradient-to-r
-              ${dark ? "from-cyan-400 to-blue-500" : "from-blue-600 to-indigo-600"}`}>
-                Expertise & Skills
-              </span>
-            </h1>
-            <p className={`mt-4 text-base md:text-lg max-w-2xl leading-relaxed
-            ${dark ? "text-slate-400" : "text-slate-600"}`}>
-              A comprehensive inventory of core competencies developed through
-              intensive system architecture and full-stack engineering cycles.
-            </p>
-          </section>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {categories.map((cat) => (
-              <div key={cat.title} className={`relative rounded-2xl p-6 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden group
-              ${dark
-                  ? "border-white/10 bg-white/5 backdrop-blur-xl text-white hover:border-cyan-500/40 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)]"
-                  : "border-slate-200 bg-white/80 backdrop-blur-xl text-slate-800 shadow-xl hover:border-blue-400"
-                }`}
-              >
-                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none
-                ${dark ? "bg-gradient-to-br from-cyan-500/20 via-transparent to-purple-500/20" : "bg-gradient-to-br from-blue-100/50 via-transparent to-indigo-100/50"}`}
-                />
-
-                <div className="relative z-10">
-                  <div className="flex justify-between items-center mb-8">
-                    <h2 className={`text-xs tracking-[0.3em] font-bold uppercase
-                    ${dark ? "text-cyan-400 drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]" : "text-blue-600"}`}>
-                      {cat.title}
-                    </h2>
-                    <span className="text-[10px] opacity-40 font-mono tracking-wider">{cat.level}</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    {cat.skills.map((skill) => (
-                      <div key={skill.name} className="group/row flex flex-col cursor-pointer">
-                        <div className="flex justify-between items-center py-3">
-                          <div className="flex items-center gap-3">
-                            <span className="text-base group-hover/row:scale-110 transition-transform duration-200">
-                              {skill.icon}
-                            </span>
-                            <span className="text-sm font-medium group-hover/row:translate-x-1 transition-transform duration-200">
-                              {skill.name}
-                            </span>
-                          </div>
-                          <span className="text-[10px] tracking-widest opacity-50 font-mono group-hover/row:opacity-100 transition-opacity">
-                            {skill.level}
-                          </span>
-                        </div>
-                        <div className="h-px w-full transition-all duration-300 group-hover/row:opacity-100 opacity-10 bg-current" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 grid md:grid-cols-3 gap-6">
-            <div className={`md:col-span-2 p-6 rounded-2xl border transition-all duration-300
-            ${dark ? "border-white/10 bg-white/5 backdrop-blur-xl text-slate-200" : "border-slate-200 bg-white/80 backdrop-blur-xl text-slate-800 shadow-xl"}`}
-            >
-              <h3 className={`text-lg font-bold mb-3 tracking-wide
-              ${dark ? "text-cyan-400" : "text-blue-600"}`}>
-                Development Philosophy
-              </h3>
-              <p className={`text-sm leading-relaxed ${dark ? "text-slate-400" : "text-slate-600"}`}>
-                Clean UI architecture, reusable components, and performance-first
-                frontend development. Focused on creating smooth and scalable user
-                experiences that stand up to production-level traffic.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-6">
-                {["SCALABILITY", "TYPE-SAFETY", "CI/CD ENTHUSIAST"].map((tag) => (
-                  <span key={tag}
-                    className={`px-3 py-1 text-[10px] tracking-widest font-bold rounded-md font-mono
-                    ${dark ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20" : "bg-blue-50 text-blue-700 border border-blue-100"}`}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className={`p-6 rounded-2xl border flex flex-col justify-center gap-6 transition-all duration-300
-            ${dark
-                ? "border-cyan-500/20 bg-gradient-to-br from-cyan-900/20 via-slate-900/40 to-purple-950/20 backdrop-blur-xl text-white"
-                : "border-blue-200 bg-gradient-to-br from-white to-blue-50/50 text-slate-800 shadow-xl"
+        <main className="relative max-w-[980px] mx-auto px-4 sm:px-6 z-10">
+          <div className="text-center mb-12 sm:mb-16">
+            <h1
+              className={`text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase ${
+                dark ? "text-white" : "text-slate-900"
               }`}
             >
-              <div className="flex items-center justify-between md:flex-col md:items-start">
-                <p className={`text-4xl md:text-5xl font-black tracking-tight ${dark ? "text-cyan-400" : "text-blue-600"}`}>
-                  1+
-                </p>
-                <p className={`text-xs uppercase font-mono tracking-wider mt-1 ${dark ? "text-slate-400" : "text-slate-500"}`}>
-                  Year Experience
-                </p>
-              </div>
+              MY TECH STACK
+            </h1>
+          </div>
 
-              <div className={`h-px w-full ${dark ? "bg-white/10" : "bg-slate-200"}`} />
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-8 sm:gap-x-7 sm:gap-y-10">
+            {techStack.map(({ name, Icon, color, adaptiveColor }, index) => {
+              const iconColor = adaptiveColor
+                ? dark
+                  ? "#FFFFFF"
+                  : "#0F172A"
+                : color;
 
-              <div className="flex items-center justify-between md:flex-col md:items-start">
-                <p className={`text-4xl md:text-5xl font-black tracking-tight ${dark ? "text-purple-400" : "text-indigo-600"}`}>
-                  15+
-                </p>
-                <p className={`text-xs uppercase font-mono tracking-wider mt-1 ${dark ? "text-slate-400" : "text-slate-500"}`}>
-                  Projects Shipped
-                </p>
-              </div>
-            </div>
+              return (
+                <motion.div
+                  key={name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: index * 0.03 }}
+                  className="group flex flex-col items-center gap-3 w-[84px] sm:w-[96px]"
+                >
+                  <div
+                    className={`w-20 h-20 sm:w-22 sm:h-22 rounded-full border flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 ${
+                      dark
+                        ? "bg-white/[0.02] border-white/20 group-hover:border-cyan-400/60 group-hover:bg-white/[0.06] group-hover:shadow-[0_0_25px_rgba(34,211,238,0.2)]"
+                        : "bg-white border-slate-300 shadow-sm group-hover:border-blue-500/60 group-hover:shadow-md"
+                    }`}
+                  >
+                    <Icon
+                      className="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110"
+                      style={{ color: iconColor }}
+                    />
+                  </div>
+                  <span
+                    className={`text-[11px] sm:text-xs font-mono font-semibold tracking-widest uppercase text-center transition-colors duration-200 ${
+                      dark
+                        ? "text-slate-300 group-hover:text-white"
+                        : "text-slate-700 group-hover:text-slate-950"
+                    }`}
+                  >
+                    {name}
+                  </span>
+                </motion.div>
+              );
+            })}
           </div>
         </main>
       </div>

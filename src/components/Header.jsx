@@ -13,6 +13,7 @@ import {
   Award,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -168,14 +169,17 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-bold text-xl tracking-tight group transition-transform active:scale-95"
+          className="flex items-center group transition-transform active:scale-95"
+          aria-label="MRS Home"
         >
-          <span className="text-xl font-mono text-blue-600 dark:text-cyan-400 group-hover:-translate-x-0.5 transition-transform duration-300">
-            ⟨/⟩
-          </span>
-          <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 dark:from-white dark:via-slate-200 dark:to-slate-400 bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">
-            Portfolio
-          </span>
+          <Image
+            src="/assest/fabicon.png"
+            alt="MRS Logo"
+            width={56}
+            height={56}
+            priority
+            className="h-12 sm:h-14 w-auto object-contain brightness-0 dark:brightness-100 group-hover:scale-105 transition-all duration-300"
+          />
         </Link>
 
         {/* Desktop Navbar: 5 items (4 primary + 1 dropdown) + DASHBOARD ONLY IF ADMIN */}

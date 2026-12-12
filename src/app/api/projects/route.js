@@ -1,34 +1,48 @@
-import { db } from "@/lib/mongodb";
+import { db, isMongoConfigured } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
+import { initialProjects } from "@/data/fallbackData";
 
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const showAll = searchParams.get("all") === "true";
 
-    // For public visitors: show only projects where isVisible is not false
-    // For admin with ?all=true: return all projects
-    const query = showAll ? {} : { isVisible: { $ne: false } };
+    if (isMongoConfigured) {
+      const query = showAll ? {} : { isVisible: { $ne: false } };
+      const projects = await db
+        .collection("projects")
+        .find(query)
+        .sort({ order: 1, _id: 1 })
+        .toArray();
 
-    const projects = await db
-      .collection("projects")
-      .find(query)
-      .sort({ order: 1, _id: 1 })
-      .toArray();
+      if (projects && projects.length > 0) {
+        const formattedProjects = projects.map((project) => ({
+          ...project,
+          _id: project._id.toString(),
+          isVisible: project.isVisible !== false,
+        }));
+        return Response.json({ success: true, projects: formattedProjects, source: "mongodb" });
+      }
+    }
 
-    const formattedProjects = projects.map((project) => ({
+    // Fallback: If MongoDB is empty or not yet configured with real credentials
+    const formattedFallback = initialProjects.map((project, idx) => ({
       ...project,
-      _id: project._id.toString(),
-      isVisible: project.isVisible !== false,
+      _id: `fallback-${idx}`,
+      isVisible: true,
+      order: idx,
     }));
 
-    return Response.json({ success: true, projects: formattedProjects });
+    return Response.json({ success: true, projects: formattedFallback, source: "fallback" });
   } catch (error) {
-    console.error("Error fetching projects from MongoDB:", error);
-    return Response.json(
-      { success: false, error: "Failed to fetch projects" },
-      { status: 500 }
-    );
+    console.warn("MongoDB fetch warning (serving fallback projects):", error.message);
+    const formattedFallback = initialProjects.map((project, idx) => ({
+      ...project,
+      _id: `fallback-${idx}`,
+      isVisible: true,
+      order: idx,
+    }));
+    return Response.json({ success: true, projects: formattedFallback, source: "fallback" });
   }
 }
 
@@ -48,7 +62,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Error creating project in MongoDB:", error);
     return Response.json(
-      { success: false, error: "Failed to create project" },
+      { success: false, error: "Failed to create project in MongoDB. Please check your MONGODB_URI in .env" },
       { status: 500 }
     );
   }

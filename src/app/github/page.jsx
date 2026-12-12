@@ -6,7 +6,8 @@ import { useTheme } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import ThemeToggle from "@/components/ThemeToggle";
 import { motion } from "framer-motion";
-import { Star, GitFork, ArrowUpRight, Flame, BarChart2, BookOpen, Layers, Users, Award, Code } from "lucide-react";
+import { Star, GitFork, ArrowUpRight, Flame, BarChart2, BookOpen, Layers, Code } from "lucide-react";
+import { fallbackProfile, fallbackRepos } from "@/data/githubFallback";
 
 const GithubIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={props.className} {...props}>
@@ -20,32 +21,56 @@ export default function GitHubPage() {
   const { theme } = useTheme();
   const dark = theme === "dark";
   
-  const [profile, setProfile] = useState(null);
-  const [repos, setRepos] = useState([]);
+  const [profile, setProfile] = useState(fallbackProfile);
+  const [repos, setRepos] = useState(fallbackRepos);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Parallel fetch profile and repos for high performance
-    Promise.all([
-      fetch("https://api.github.com/users/shimul811898").then((res) => {
-        if (!res.ok) throw new Error("Profile fetch failed");
-        return res.json();
-      }),
-      fetch("https://api.github.com/users/shimul811898/repos?per_page=100&sort=updated").then((res) => {
-        if (!res.ok) throw new Error("Repos fetch failed");
-        return res.json();
-      })
-    ])
-      .then(([profileData, reposData]) => {
-        setProfile(profileData);
-        setRepos(reposData);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
+    let isMounted = true;
+
+    async function loadGitHub() {
+      try {
+        const [profileRes, reposRes] = await Promise.all([
+          fetch("https://api.github.com/users/shimul811898", {
+            headers: { Accept: "application/vnd.github.v3+json" },
+          }).catch(() => null),
+          fetch("https://api.github.com/users/shimul811898/repos?per_page=100&sort=updated", {
+            headers: { Accept: "application/vnd.github.v3+json" },
+          }).catch(() => null),
+        ]);
+
+        let pData = null;
+        let rData = null;
+
+        if (profileRes && profileRes.ok) {
+          pData = await profileRes.json().catch(() => null);
+        }
+        if (reposRes && reposRes.ok) {
+          rData = await reposRes.json().catch(() => null);
+        }
+
+        if (!isMounted) return;
+
+        if (pData && pData.public_repos !== undefined) {
+          setProfile(pData);
+        }
+        if (Array.isArray(rData) && rData.length > 0) {
+          setRepos(rData);
+        }
+      } catch (err) {
+        console.warn("GitHub live fetch notice (fallback data used):", err);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadGitHub();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Calculate stats from repos data
@@ -256,7 +281,7 @@ export default function GitHubPage() {
               {!loading && profile && (
                 <div className={`mt-6 p-4 rounded-2xl border text-xs leading-relaxed ${dark ? "bg-white/5 border-white/5 text-slate-400" : "bg-slate-50 border-slate-100 text-slate-600"}`}>
                   <span className="font-bold text-slate-300 block mb-1">GitHub Bio</span>
-                  "{profile.bio || "Full-Stack Web Developer building awesome applications."}"
+                  &quot;{profile.bio || "Full-Stack Web Developer building awesome applications."}&quot;
                 </div>
               )}
             </motion.div>
@@ -332,10 +357,6 @@ export default function GitHubPage() {
                     <div className="h-4 bg-slate-700/30 rounded w-1/3" />
                   </div>
                 ))}
-              </div>
-            ) : error ? (
-              <div className="text-center py-8">
-                <p className="text-red-500 font-mono">Error: {error}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
