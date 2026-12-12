@@ -336,14 +336,6 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href="mailto:mahafuzur181163@gmail.com"
-            className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#9cddfd]/25 bg-slate-50/50 dark:bg-[#081520]/60 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white dark:hover:bg-[#a9e0fc] dark:hover:text-slate-950 hover:border-transparent dark:hover:border-transparent transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Get In Touch</span>
-          </a>
-
           {session ? (
             <Link
               href={isAdmin ? "/admin" : "/login"}

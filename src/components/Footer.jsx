@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FaGithub, FaLinkedinIn, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -22,10 +23,16 @@ const Footer = () => {
             <div className="relative px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
                     {/* Brand Info */}
-                    <div className="space-y-4 sm:space-y-6">
-                        <h2 className={`text-2xl sm:text-3xl font-black ${dark ? "text-white" : "text-slate-900"}`}>
-                            Shimul<span className={dark ? "text-[#9cddfd]" : "text-blue-600"}>.dev</span>
-                        </h2>
+                    <div className="space-y-4 sm:space-y-5">
+                        <Link href="/" className="inline-block group" aria-label="MRS Home">
+                            <Image
+                                src="/assest/fabicon.png"
+                                alt="MRS Logo"
+                                width={64}
+                                height={64}
+                                className="h-14 sm:h-16 w-auto object-contain brightness-0 dark:brightness-100 group-hover:scale-105 transition-transform duration-300"
+                            />
+                        </Link>
                         <p className="text-sm leading-relaxed max-w-sm">MERN Stack Developer building scalable web applications.</p>
                     </div>
 
