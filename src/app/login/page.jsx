@@ -17,6 +17,8 @@ import {
   AlertCircle,
   CheckCircle,
   LogOut,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -53,6 +55,7 @@ export default function LoginPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -416,18 +419,35 @@ export default function LoginPage() {
                   <div className="relative">
                     <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400 pointer-events-none" />
                     <input
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm border outline-none transition-all
+                      className={`w-full pl-10 pr-11 py-2.5 rounded-xl text-sm border outline-none transition-all
                       ${
                         dark
-                          ? "bg-white/5 border-white/10 text-white focus:border-cyan-400"
+                          ? "bg-white/5 border-white/10 text-white focus:border-[#9cddfd]"
                           : "bg-slate-50 border-slate-200 text-slate-900 focus:border-blue-600"
                       }`}
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      title={showPassword ? "Hide password" : "Show password"}
+                      className={`absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg transition-colors cursor-pointer ${
+                        dark
+                          ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-white/5"
+                          : "text-slate-500 hover:text-blue-600 hover:bg-slate-200/60"
+                      }`}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
                   </div>
                 </div>
 
