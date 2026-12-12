@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ThemeToggle from "@/components/ThemeToggle";
+import RedSectionDivider from "@/components/RedSectionDivider";
 import AboutPage from "./about/page";
 import ExpertisePage from "./expertise/page";
 import EducationPage from "./education/page";
@@ -19,6 +20,7 @@ export default function Home() {
       <section id="about">
         <AboutPage />
       </section>
+      <RedSectionDivider />
       <section id="expertise">
         <ExpertisePage />
       </section>

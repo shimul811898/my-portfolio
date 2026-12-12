@@ -68,7 +68,7 @@ export function ExpertisePage() {
         className={`relative transition-colors duration-500 overflow-x-hidden font-sans ${
           isStandalone
             ? "min-h-screen pt-28 pb-24"
-            : "py-20 border-t border-slate-200/40 dark:border-slate-800/40"
+            : "py-20"
         } ${
           dark
             ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
