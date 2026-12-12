@@ -379,7 +379,7 @@ export default function AdminPage() {
         className={`min-h-screen pt-24 pb-20 font-sans transition-colors duration-500
         ${
           dark
-            ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+            ? "bg-gradient-to-br from-[#030609] via-[#06131f] to-[#0c2638] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >

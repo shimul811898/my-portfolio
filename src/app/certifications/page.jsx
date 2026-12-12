@@ -119,7 +119,7 @@ export default function CertificationsPage() {
           isStandalone
             ? `min-h-screen pt-24 pb-20 ${
                 dark
-                  ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+                  ? "bg-gradient-to-br from-[#030609] via-[#06131f] to-[#0c2638] text-slate-100"
                   : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
               }`
             : `py-16 bg-transparent ${dark ? "text-slate-100" : "text-slate-900"}`
@@ -131,8 +131,8 @@ export default function CertificationsPage() {
               className="fixed inset-0 pointer-events-none z-0
               bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 left-1/3 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#2e060c]/30 blur-[120px]" />
-            <div className="fixed bottom-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#1f0408]/30 blur-[120px]" />
+            <div className="fixed top-20 left-1/3 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#9cddfd]/10 blur-[120px]" />
+            <div className="fixed bottom-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#8fd9fc]/10 blur-[120px]" />
           </>
         )}
 
@@ -266,7 +266,7 @@ export default function CertificationsPage() {
                     className={`group relative rounded-3xl border overflow-hidden flex flex-col justify-between shadow-lg transition-all duration-300
                       ${
                         dark
-                          ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] border-red-950/60 hover:border-red-500/40 shadow-black/40 hover:shadow-red-500/10"
+                          ? "bg-gradient-to-br from-[#081520] via-[#050d14] to-[#030609] border-[#9cddfd]/20 hover:border-[#a9e0fc]/50 shadow-black/40 hover:shadow-[#9cddfd]/10"
                           : "bg-white border-slate-200/90 hover:border-blue-400 shadow-slate-200/60 hover:shadow-blue-500/10"
                       }`}
                   >

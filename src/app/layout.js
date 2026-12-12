@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
         />
       </head>
 
-      <body className="min-h-full bg-[#100205] text-white font-sans antialiased transition-colors duration-300">
+      <body className="min-h-full bg-[#050d14] text-white font-sans antialiased transition-colors duration-300">
         <ThemeProvider>
           <VisitorTracker />
           <HeroToastProvider />

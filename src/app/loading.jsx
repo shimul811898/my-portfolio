@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#1b0407]/95 via-[#100205]/95 to-[#070102]/95 backdrop-blur-md">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#030609]/95 via-[#06131f]/95 to-[#0c2638]/95 backdrop-blur-md">
       <div className="relative flex items-center justify-center">
         {/* Outer glowing pulsing circle */}
         <motion.div
@@ -17,7 +17,7 @@ export default function Loading() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute w-24 h-24 rounded-full bg-red-600/25 blur-xl"
+          className="absolute w-24 h-24 rounded-full bg-[#9cddfd]/25 blur-xl"
         />
 
         {/* Rotating gradient track */}
@@ -28,11 +28,11 @@ export default function Loading() {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="w-16 h-16 rounded-full border-4 border-t-red-500 border-r-red-500/30 border-b-rose-700/10 border-l-red-500/80"
+          className="w-16 h-16 rounded-full border-4 border-t-[#a9e0fc] border-r-[#9cddfd]/30 border-b-[#8fd9fc]/10 border-l-[#8fd9fc]/80"
         />
 
         {/* Inner static branding symbol */}
-        <span className="absolute text-xs font-mono font-bold text-red-400">⟨/⟩</span>
+        <span className="absolute text-xs font-mono font-bold text-[#9cddfd]">⟨/⟩</span>
       </div>
 
       {/* Loading text with animated dots */}
@@ -43,21 +43,21 @@ export default function Loading() {
         <motion.span
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
-          className="text-sm font-mono text-red-400 font-bold"
+          className="text-sm font-mono text-[#9cddfd] font-bold"
         >
           .
         </motion.span>
         <motion.span
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-          className="text-sm font-mono text-red-400 font-bold"
+          className="text-sm font-mono text-[#9cddfd] font-bold"
         >
           .
         </motion.span>
         <motion.span
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-          className="text-sm font-mono text-red-400 font-bold"
+          className="text-sm font-mono text-[#9cddfd] font-bold"
         >
           .
         </motion.span>

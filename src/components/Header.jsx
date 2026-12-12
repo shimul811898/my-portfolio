@@ -162,7 +162,7 @@ export default function Header() {
       className={`fixed top-0 w-full z-50 transition-all duration-500 border-b
         ${
           scrolled
-            ? "bg-white/70 dark:bg-gradient-to-r dark:from-[#1b0407]/90 dark:via-[#100205]/90 dark:to-[#070102]/90 backdrop-blur-xl border-slate-200/50 dark:border-red-950/50 h-16 shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
+            ? "bg-white/70 dark:bg-gradient-to-r dark:from-[#030609]/90 dark:via-[#06131f]/90 dark:to-[#0c2638]/90 backdrop-blur-xl border-slate-200/50 dark:border-[#9cddfd]/20 h-16 shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
             : "bg-transparent border-transparent h-20"
         }`}
     >
@@ -397,8 +397,8 @@ export default function Header() {
           }
           ${
             scrolled
-              ? "bg-white/90 dark:bg-gradient-to-b dark:from-[#1b0407]/95 dark:to-[#070102]/95 border-slate-200/50 dark:border-red-950/50"
-              : "bg-white dark:bg-gradient-to-b dark:from-[#1b0407] dark:to-[#070102] border-slate-100 dark:border-red-950/50"
+              ? "bg-white/90 dark:bg-gradient-to-b dark:from-[#06131f]/95 dark:to-[#030609]/95 border-slate-200/50 dark:border-[#9cddfd]/20"
+              : "bg-white dark:bg-gradient-to-b dark:from-[#06131f] dark:to-[#030609] border-slate-100 dark:border-[#9cddfd]/20"
           }`}
       >
         <nav className="px-6 py-6 flex flex-col space-y-2">

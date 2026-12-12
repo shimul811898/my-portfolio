@@ -12,7 +12,7 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 dark:bg-gradient-to-br dark:from-[#1b0407] dark:via-[#100205] dark:to-[#070102] transition-colors duration-500">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 dark:bg-gradient-to-br dark:from-[#030609] dark:via-[#06131f] dark:to-[#0c2638] transition-colors duration-500">
       <Header />
       <section id="home">
         <Hero />

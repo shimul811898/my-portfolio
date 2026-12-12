@@ -123,7 +123,7 @@ export default function EducationPage() {
           isStandalone
             ? `min-h-screen pt-24 pb-20 ${
                 dark
-                  ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+                  ? "bg-gradient-to-br from-[#030609] via-[#06131f] to-[#0c2638] text-slate-100"
                   : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
               }`
             : `py-16 bg-transparent ${dark ? "text-slate-100" : "text-slate-900"}`
@@ -135,8 +135,8 @@ export default function EducationPage() {
               className="fixed inset-0 pointer-events-none z-0
               bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#2e060c]/30 blur-[120px]" />
-            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#1f0408]/30 blur-[120px]" />
+            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#9cddfd]/10 blur-[120px]" />
+            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#8fd9fc]/10 blur-[120px]" />
           </>
         )}
 
@@ -217,7 +217,7 @@ export default function EducationPage() {
                 }}
                 className={`group relative rounded-[28px] p-[1.5px] transition-all duration-500 hover:-translate-y-1.5 ${
                   dark
-                    ? "bg-gradient-to-br from-white/15 via-red-500/20 to-red-600/70 hover:to-red-500 shadow-[0_12px_40px_-15px_rgba(220,38,38,0.28)]"
+                    ? "bg-gradient-to-br from-white/15 via-[#9cddfd]/25 to-[#8fd9fc]/75 hover:to-[#a9e0fc] shadow-[0_12px_40px_-15px_rgba(156,221,253,0.2)]"
                     : "bg-gradient-to-br from-slate-200 via-slate-200 to-purple-400/70 hover:to-purple-500 shadow-lg"
                 }`}
               >
@@ -226,7 +226,7 @@ export default function EducationPage() {
                     clipPath: "polygon(0 0, calc(100% - 45px) 0, 100% 45px, 100% 100%, 0 100%)",
                   }}
                   className={`h-full rounded-[26.5px] p-5 sm:p-6 flex flex-col justify-between transition-colors duration-500 ${
-                    dark ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102]" : "bg-white"
+                    dark ? "bg-gradient-to-br from-[#081520] via-[#050d14] to-[#030609]" : "bg-white"
                   }`}
                 >
                   <div>
@@ -336,7 +336,7 @@ export default function EducationPage() {
                       <span>{item.duration}</span>
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-md shadow-purple-500/25">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 shadow-md shadow-[#9cddfd]/25">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{item.status}</span>
                     </span>

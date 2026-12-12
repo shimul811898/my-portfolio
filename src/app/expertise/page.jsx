@@ -69,7 +69,7 @@ export function ExpertisePage() {
           isStandalone
             ? `min-h-screen pt-28 pb-24 ${
                 dark
-                  ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+                  ? "bg-gradient-to-br from-[#030609] via-[#06131f] to-[#0c2638] text-slate-100"
                   : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
               }`
             : `py-20 bg-transparent ${dark ? "text-slate-100" : "text-slate-900"}`
@@ -84,7 +84,7 @@ export function ExpertisePage() {
             />
             <div
               className="fixed inset-0 pointer-events-none z-0
-              bg-[radial-gradient(circle_at_top,rgba(45,6,12,0.35),transparent_60%)]"
+              bg-[radial-gradient(circle_at_top,rgba(156,221,253,0.12),transparent_60%)]"
             />
           </>
         )}
@@ -120,7 +120,7 @@ export function ExpertisePage() {
                   <div
                     className={`w-20 h-20 sm:w-22 sm:h-22 rounded-full border flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 ${
                       dark
-                        ? "bg-white/[0.02] border-white/20 group-hover:border-red-500/60 group-hover:bg-red-950/20 group-hover:shadow-[0_0_25px_rgba(239,68,68,0.22)]"
+                        ? "bg-white/[0.02] border-[#9cddfd]/25 group-hover:border-[#a9e0fc]/80 group-hover:bg-[#9cddfd]/10 group-hover:shadow-[0_0_25px_rgba(156,221,253,0.28)]"
                         : "bg-white border-slate-300 shadow-sm group-hover:border-blue-500/60 group-hover:shadow-md"
                     }`}
                   >

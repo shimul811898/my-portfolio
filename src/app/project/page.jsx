@@ -62,7 +62,7 @@ export default function ProjectsPage() {
           isStandalone
             ? `min-h-screen pt-24 pb-20 ${
                 dark
-                  ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
+                  ? "bg-gradient-to-br from-[#030609] via-[#06131f] to-[#0c2638] text-slate-100"
                   : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
               }`
             : `py-16 bg-transparent ${dark ? "text-slate-100" : "text-slate-900"}`
@@ -74,8 +74,8 @@ export default function ProjectsPage() {
               className="fixed inset-0 pointer-events-none z-0
             bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#2e060c]/30 blur-[120px]" />
-            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#1f0408]/30 blur-[120px]" />
+            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#9cddfd]/10 blur-[120px]" />
+            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#8fd9fc]/10 blur-[120px]" />
           </>
         )}
 
@@ -203,7 +203,7 @@ export default function ProjectsPage() {
                     className={`group relative rounded-3xl border overflow-hidden flex flex-col h-full transition-all duration-500
                     ${
                       dark
-                        ? "border-red-950/60 bg-gradient-to-br from-[#1b0407]/90 via-[#100205]/90 to-[#070102]/95 backdrop-blur-xl hover:border-red-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+                        ? "border-[#9cddfd]/20 bg-gradient-to-br from-[#081520]/90 via-[#050d14]/90 to-[#030609]/95 backdrop-blur-xl hover:border-[#a9e0fc]/50 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
                         : "border-slate-200 bg-white hover:border-blue-300 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-500/5"
                     }`}
                   >

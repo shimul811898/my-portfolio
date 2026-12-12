@@ -14,10 +14,10 @@ export default function RedSectionDivider() {
       aria-hidden="true"
       className="relative w-full py-12 sm:py-16 overflow-hidden flex items-center justify-center bg-transparent transition-colors duration-500"
     >
-      {/* Subtle bottom crimson ambient reflection */}
+      {/* Subtle bottom sky-blue ambient reflection */}
       <div
         className={`absolute left-1/2 -translate-x-1/2 bottom-0 w-3/4 max-w-3xl h-16 blur-2xl pointer-events-none ${
-          dark ? "bg-red-900/20" : "bg-red-500/5"
+          dark ? "bg-[#9cddfd]/15" : "bg-[#8fd9fc]/10"
         }`}
       />
 
@@ -26,22 +26,22 @@ export default function RedSectionDivider() {
         {/* Soft wide glow behind the laser line */}
         <div
           className={`absolute inset-x-6 h-[3px] blur-[4px] bg-gradient-to-r from-transparent ${
-            dark ? "via-red-600/60" : "via-red-500/35"
+            dark ? "via-[#9cddfd]/60" : "via-[#8fd9fc]/45"
           } to-transparent`}
         />
 
         {/* Crisp 1px core horizontal line */}
         <div
           className={`relative w-full h-px bg-gradient-to-r from-transparent ${
-            dark ? "via-red-500/90" : "via-red-500/65"
+            dark ? "via-[#a9e0fc]/90" : "via-sky-500/65"
           } to-transparent`}
         >
           {/* Left small pin-point dot */}
           <span
             className={`absolute left-[22%] top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full ${
               dark
-                ? "bg-red-400 shadow-[0_0_8px_2px_rgba(248,113,113,0.85)]"
-                : "bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.6)]"
+                ? "bg-[#a9e0fc] shadow-[0_0_8px_2px_rgba(169,224,252,0.85)]"
+                : "bg-sky-500 shadow-[0_0_6px_rgba(14,165,233,0.6)]"
             }`}
           />
 
@@ -49,8 +49,8 @@ export default function RedSectionDivider() {
           <span
             className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full animate-pulse ${
               dark
-                ? "bg-red-400 shadow-[0_0_18px_5px_rgba(239,68,68,0.9)]"
-                : "bg-red-500 shadow-[0_0_12px_3px_rgba(239,68,68,0.5)]"
+                ? "bg-[#a9e0fc] shadow-[0_0_18px_5px_rgba(156,221,253,0.9)]"
+                : "bg-sky-500 shadow-[0_0_12px_3px_rgba(14,165,233,0.5)]"
             }`}
           />
 
@@ -59,13 +59,13 @@ export default function RedSectionDivider() {
             <div
               className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border ${
                 dark
-                  ? "bg-black/95 border-red-500/35 shadow-[0_0_22px_rgba(220,38,38,0.45)]"
-                  : "bg-white border-red-300 shadow-[0_0_16px_rgba(239,68,68,0.2)]"
+                  ? "bg-black/95 border-[#9cddfd]/40 shadow-[0_0_22px_rgba(156,221,253,0.45)]"
+                  : "bg-white border-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.25)]"
               }`}
             />
             <div
               className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border ${
-                dark ? "border-red-500/15 bg-black/20" : "border-red-200/60"
+                dark ? "border-[#9cddfd]/20 bg-black/25" : "border-sky-200/70"
               }`}
             />
           </div>

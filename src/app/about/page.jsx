@@ -67,7 +67,7 @@ export default function AboutPage() {
 
       <main className={`px-4 md:px-8 text-slate-900 dark:text-slate-100 transition-colors duration-300
         ${isStandalone
-          ? "pt-28 pb-16 min-h-screen bg-background-light dark:bg-gradient-to-br dark:from-[#1b0407] dark:via-[#100205] dark:to-[#070102]"
+          ? "pt-28 pb-16 min-h-screen bg-background-light dark:bg-gradient-to-br dark:from-[#030609] dark:via-[#06131f] dark:to-[#0c2638]"
           : "py-16 bg-transparent"
         }`}
       >
