@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#040405]/95 via-[#140307]/95 to-[#24060d]/95 backdrop-blur-md">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#1b0407]/95 via-[#100205]/95 to-[#070102]/95 backdrop-blur-md">
       <div className="relative flex items-center justify-center">
         {/* Outer glowing pulsing circle */}
         <motion.div

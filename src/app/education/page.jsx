@@ -125,7 +125,7 @@ export default function EducationPage() {
             : "py-16 border-t border-slate-200/40 dark:border-slate-800/40"
         } ${
           dark
-            ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
+            ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >
@@ -135,8 +135,8 @@ export default function EducationPage() {
               className="fixed inset-0 pointer-events-none z-0
               bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:5rem_5rem]"
             />
-            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-red-600/10 blur-[120px]" />
-            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-rose-600/10 blur-[120px]" />
+            <div className="fixed top-20 right-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#2e060c]/30 blur-[120px]" />
+            <div className="fixed bottom-20 left-1/4 w-[400px] h-[400px] pointer-events-none z-0 rounded-full bg-[#1f0408]/30 blur-[120px]" />
           </>
         )}
 
@@ -226,7 +226,7 @@ export default function EducationPage() {
                     clipPath: "polygon(0 0, calc(100% - 45px) 0, 100% 45px, 100% 100%, 0 100%)",
                   }}
                   className={`h-full rounded-[26.5px] p-5 sm:p-6 flex flex-col justify-between transition-colors duration-500 ${
-                    dark ? "bg-gradient-to-br from-[#120408] via-[#090204] to-[#050102]" : "bg-white"
+                    dark ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102]" : "bg-white"
                   }`}
                 >
                   <div>

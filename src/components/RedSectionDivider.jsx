@@ -14,7 +14,7 @@ export default function RedSectionDivider() {
       aria-hidden="true"
       className={`relative w-full py-12 sm:py-16 overflow-hidden flex items-center justify-center transition-colors duration-500 ${
         dark
-          ? "bg-gradient-to-b from-[#090204] via-[#030102] to-[#040405]"
+          ? "bg-gradient-to-b from-[#0a0103] via-[#100205] to-[#1b0407]"
           : "bg-gradient-to-b from-slate-50 via-white to-slate-100"
       }`}
     >

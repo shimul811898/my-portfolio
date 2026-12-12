@@ -71,7 +71,7 @@ export function ExpertisePage() {
             : "py-20"
         } ${
           dark
-            ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100"
+            ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100"
             : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"
         }`}
       >
@@ -84,7 +84,7 @@ export function ExpertisePage() {
             />
             <div
               className="fixed inset-0 pointer-events-none z-0
-              bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.14),transparent_55%)]"
+              bg-[radial-gradient(circle_at_top,rgba(45,6,12,0.35),transparent_60%)]"
             />
           </>
         )}

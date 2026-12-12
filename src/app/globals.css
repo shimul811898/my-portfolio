@@ -8,7 +8,7 @@
 @theme {
   --color-primary: #0084FF;
   --color-background-light: #FFFFFF;
-  --color-background-dark: #060203;
+  --color-background-dark: #100205;
   
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -23,7 +23,7 @@
 }
 
 .dark {
-  --background: #060203;
+  --background: #100205;
   --foreground: #FFFFFF;
 }
 
@@ -44,7 +44,7 @@ body {
 }
 
 .dark .hero-gradient {
-  background: linear-gradient(90deg, transparent 65%, rgba(127, 29, 29, 0.22) 65%);
+  background: linear-gradient(90deg, transparent 65%, rgba(27, 4, 7, 0.5) 65%);
 }
 
 @media (max-width: 1024px) {
@@ -108,7 +108,7 @@ body {
 }
 
 .dark .card-gradient {
-  background: linear-gradient(145deg, #160508 0%, #070204 100%);
+  background: linear-gradient(145deg, #1b0407 0%, #070102 100%);
 }
 
 .tech-stack-icon {

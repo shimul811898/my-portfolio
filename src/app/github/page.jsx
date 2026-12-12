@@ -133,7 +133,7 @@ export default function GitHubPage() {
           ? "min-h-screen pt-24 pb-20 bg-gradient-to-br" 
           : "py-16 border-t border-slate-200/40 dark:border-slate-800/40"
         }
-        ${dark ? "bg-gradient-to-br from-[#040405] via-[#140307] to-[#29070e] text-slate-100" : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"}`}
+        ${dark ? "bg-gradient-to-br from-[#1b0407] via-[#100205] to-[#070102] text-slate-100" : "bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 text-slate-900"}`}
       >
         {dark && (
           <>
@@ -141,7 +141,7 @@ export default function GitHubPage() {
               bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]
               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
             <div className="fixed inset-0 pointer-events-none z-0
-              bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.14),transparent_50%)]" />
+              bg-[radial-gradient(circle_at_top,rgba(45,6,12,0.35),transparent_60%)]" />
           </>
         )}
 
@@ -171,7 +171,7 @@ export default function GitHubPage() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className={`p-6 rounded-3xl border flex gap-4 transition-all duration-300 hover:shadow-lg
                   ${dark 
-                    ? "bg-slate-900/50 border-white/5 hover:border-white/10" 
+                    ? "bg-gradient-to-br from-[#1b0407]/80 via-[#100205]/80 to-[#070102]/90 border-red-950/50 hover:border-red-500/40" 
                     : "bg-white border-slate-200/80 hover:border-slate-300"}`}
               >
                 <div className={`p-3 rounded-2xl ${stat.color} h-fit`}>
@@ -198,7 +198,7 @@ export default function GitHubPage() {
             transition={{ duration: 0.5 }}
             className={`p-6 md:p-8 rounded-3xl border mb-12
               ${dark 
-                ? "bg-slate-900/50 border-white/5" 
+                ? "bg-gradient-to-br from-[#1b0407]/80 via-[#100205]/80 to-[#070102]/90 border-red-950/50" 
                 : "bg-white border-slate-200/80"}`}
           >
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
@@ -240,7 +240,7 @@ export default function GitHubPage() {
               transition={{ duration: 0.5 }}
               className={`p-6 md:p-8 rounded-3xl border flex flex-col justify-between
                 ${dark 
-                  ? "bg-slate-900/50 border-white/5" 
+                  ? "bg-gradient-to-br from-[#1b0407]/80 via-[#100205]/80 to-[#070102]/90 border-red-950/50" 
                   : "bg-white border-slate-200/80"}`}
             >
               <div>
@@ -294,7 +294,7 @@ export default function GitHubPage() {
               transition={{ duration: 0.5 }}
               className={`p-6 md:p-8 rounded-3xl border flex flex-col justify-between
                 ${dark 
-                  ? "bg-slate-900/50 border-white/5" 
+                  ? "bg-gradient-to-br from-[#1b0407]/80 via-[#100205]/80 to-[#070102]/90 border-red-950/50" 
                   : "bg-white border-slate-200/80"}`}
             >
               <div>
@@ -349,7 +349,7 @@ export default function GitHubPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className={`p-6 rounded-3xl border animate-pulse h-48
-                    ${dark ? "bg-slate-900/40 border-white/5" : "bg-slate-100/50 border-slate-200"}`}
+                    ${dark ? "bg-[#1b0407]/70 border-red-950/50" : "bg-slate-100/50 border-slate-200"}`}
                   >
                     <div className="h-4 bg-slate-700/30 rounded w-2/3 mb-4" />
                     <div className="h-3 bg-slate-700/20 rounded w-full mb-2" />
@@ -369,7 +369,7 @@ export default function GitHubPage() {
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     className={`p-6 rounded-3xl border flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5
                       ${dark 
-                        ? "bg-slate-900/40 border-white/5 hover:bg-slate-900/80 hover:border-white/10" 
+                        ? "bg-gradient-to-br from-[#1b0407]/80 via-[#100205]/80 to-[#070102]/90 border-red-950/50 hover:border-red-500/40" 
                         : "bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-md"}`}
                   >
                     <div>

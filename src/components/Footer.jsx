@@ -14,10 +14,10 @@ const Footer = () => {
     return (
         <footer className={`mx-auto relative overflow-hidden rounded-t-[32px] sm:rounded-t-[40px] md:rounded-t-[48px] border-t transition-colors duration-500
             ${dark
-                ? "border-red-900/30 bg-gradient-to-b from-[#160408] via-[#0b0204] to-[#030101] text-slate-300"
+                ? "border-red-950/60 bg-gradient-to-b from-[#1b0407] via-[#100205] to-[#070102] text-slate-300"
                 : "border-slate-200/60 bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800"
             }`}>
-            <div className={`absolute top-0 left-1/3 w-[350px] h-[350px] blur-[120px] rounded-full pointer-events-none ${dark ? "bg-red-600/15" : "bg-cyan-300/20"}`} />
+            <div className={`absolute top-0 left-1/3 w-[350px] h-[350px] blur-[120px] rounded-full pointer-events-none ${dark ? "bg-[#2e060c]/30" : "bg-cyan-300/20"}`} />
 
             <div className="relative px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">

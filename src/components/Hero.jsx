@@ -93,9 +93,9 @@ export default function Hero() {
   ];
 
   return (
-    <main className="relative min-h-screen pt-24 lg:pt-20 flex items-center bg-slate-50 dark:bg-gradient-to-br dark:from-[#040405] dark:via-[#140307] dark:to-[#29070e] overflow-hidden transition-colors duration-500">
-      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/10 dark:bg-red-600/15 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-400/10 dark:bg-rose-600/10 blur-[100px] pointer-events-none" />
+    <main className="relative min-h-screen pt-24 lg:pt-20 flex items-center bg-slate-50 dark:bg-gradient-to-br dark:from-[#1b0407] dark:via-[#100205] dark:to-[#070102] overflow-hidden transition-colors duration-500">
+      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-400/10 dark:bg-[#2a050b]/35 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-400/10 dark:bg-[#1f0408]/30 blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
         
