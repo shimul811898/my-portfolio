@@ -131,12 +131,26 @@ export default function Header() {
     },
   ];
 
+  // Strip unwanted #home hash if present in URL
+  useEffect(() => {
+    if (isHome && typeof window !== "undefined" && window.location.hash === "#home") {
+      window.history.replaceState(null, "", "/");
+    }
+  }, [isHome]);
+
   const handleNavClick = (e, link) => {
     if (isHome) {
       e.preventDefault();
-      const el = document.getElementById(link.sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+      if (link.sectionId === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (window.location.hash) {
+          window.history.replaceState(null, "", "/");
+        }
+      } else {
+        const el = document.getElementById(link.sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
       }
       setActiveSection(link.sectionId);
     }
@@ -145,6 +159,7 @@ export default function Header() {
   };
 
   const getHref = (link) => {
+    if (link.sectionId === "home") return "/";
     if (isHome) return `#${link.sectionId}`;
     return `/#${link.sectionId}`;
   };
