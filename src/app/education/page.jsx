@@ -13,9 +13,6 @@ import {
   MapPin,
   Calendar,
   Sparkles,
-  BookMarked,
-  Star,
-  Globe,
   ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
@@ -80,13 +77,6 @@ export default function EducationPage() {
       iconType: "building",
       tags: ["GPA 5.00"],
     },
-  ];
-
-  const stats = [
-    { label: "Qualifications", count: "4", icon: BookMarked, color: "text-blue-500 bg-blue-500/10" },
-    { label: "Certifications", count: "4+", icon: Award, color: "text-purple-500 bg-purple-500/10" },
-    { label: "GPA Average", count: "4.8+", icon: Star, color: "text-yellow-500 bg-yellow-500/10" },
-    { label: "Skills", count: "10+", icon: Globe, color: "text-emerald-500 bg-emerald-500/10" },
   ];
 
   const filteredQualifications =
@@ -185,25 +175,6 @@ export default function EducationPage() {
               >
                 {tab}
               </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mx-auto">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className={`border rounded-3xl p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all duration-300 ${
-                  dark ? "bg-[#081520]/70 border-[#9cddfd]/20 hover:border-[#a9e0fc]/50 text-white" : "bg-white border-slate-200/80 text-slate-800"
-                }`}
-              >
-                <div className={`p-2.5 rounded-2xl ${stat.color} mb-3 flex items-center justify-center`}>
-                  <stat.icon className="w-5 h-5" />
-                </div>
-                <span className="text-2xl md:text-3xl font-black tracking-tight">{stat.count}</span>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">
-                  {stat.label}
-                </span>
-              </div>
             ))}
           </div>
 
