@@ -169,7 +169,7 @@ export default function LoginPage() {
                   : "border-slate-200 bg-white shadow-slate-200/50"
               }`}
             >
-              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg shadow-cyan-500/20">
+              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-[#a9e0fc] to-[#8fd9fc] flex items-center justify-center text-slate-950 text-2xl font-bold mb-4 shadow-lg shadow-[#9cddfd]/20">
                 {session.user?.name?.[0]?.toUpperCase() || "U"}
               </div>
 
@@ -184,7 +184,7 @@ export default function LoginPage() {
                 {session.user?.email}
               </p>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase mb-6 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase mb-6 bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/25">
                 Role: {session.user?.role || "Client"}
               </div>
 
@@ -192,7 +192,7 @@ export default function LoginPage() {
                 {session.user?.role === "admin" && (
                   <Link
                     href="/admin"
-                    className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
                   >
                     <ShieldCheck className="w-4 h-4" /> Go to Admin Dashboard
                   </Link>
@@ -241,10 +241,10 @@ export default function LoginPage() {
                   ${
                     activeTab === "client"
                       ? dark
-                        ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-sm"
                         : "bg-white text-blue-600 shadow-sm"
                       : dark
-                      ? "text-slate-400 hover:text-white"
+                      ? "text-slate-400 hover:text-[#a9e0fc]"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -262,10 +262,10 @@ export default function LoginPage() {
                   ${
                     activeTab === "admin"
                       ? dark
-                        ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-sm"
-                        : "bg-white text-purple-600 shadow-sm"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-sm"
+                        : "bg-white text-blue-600 shadow-sm"
                       : dark
-                      ? "text-slate-400 hover:text-white"
+                      ? "text-slate-400 hover:text-[#a9e0fc]"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -434,11 +434,11 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`w-full py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-lg mt-6
+                  className={`w-full py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-lg mt-6 cursor-pointer
                   ${
-                    activeTab === "admin"
-                      ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-95 shadow-purple-500/20"
-                      : "bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:opacity-95 shadow-blue-500/20"
+                    dark
+                      ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 hover:from-[#bae6fd] hover:to-[#9cddfd] shadow-[#9cddfd]/20"
+                      : "bg-gradient-to-r from-blue-600 to-sky-500 text-white hover:opacity-95 shadow-blue-500/20"
                   }`}
                 >
                   {loading ? (
@@ -468,7 +468,7 @@ export default function LoginPage() {
                       setMessage("");
                     }}
                     className={`text-xs font-medium hover:underline transition-colors
-                    ${dark ? "text-cyan-400" : "text-blue-600"}`}
+                    ${dark ? "text-[#a9e0fc]" : "text-blue-600"}`}
                   >
                     {isSignUp
                       ? "Already have an account? Sign In"

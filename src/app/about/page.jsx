@@ -126,7 +126,7 @@ export default function AboutPage() {
                     ].map(({ Icon, href, label }) => (
                       <a
                         key={label}
-                        className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 dark:border-slate-800 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors text-slate-500 dark:text-slate-400"
+                        className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 dark:border-[#9cddfd]/25 hover:border-blue-600 hover:text-blue-600 dark:hover:border-[#a9e0fc] dark:hover:text-[#a9e0fc] dark:hover:bg-[#9cddfd]/10 transition-all text-slate-500 dark:text-slate-300"
                         href={href}
                         aria-label={label}
                       >
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
                   <a
                     href="mailto:mahafuzur181163@gmail.com"
-                    className="w-full block py-3 bg-primary hover:bg-blue-600 text-white rounded-2xl font-medium transition-all transform active:scale-95 shadow-lg shadow-blue-500/10 dark:shadow-none cursor-pointer"
+                    className="w-full block py-3 bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-[#a9e0fc] dark:to-[#8fd9fc] dark:hover:from-[#bae6fd] dark:hover:to-[#9cddfd] text-white dark:text-slate-950 rounded-2xl font-semibold transition-all transform hover:-translate-y-0.5 active:scale-95 shadow-lg shadow-blue-500/15 dark:shadow-[#9cddfd]/20 cursor-pointer"
                   >
                     Let's Connect
                   </a>
@@ -215,7 +215,7 @@ export default function AboutPage() {
                       className="flex items-center justify-between py-4 group transition-colors duration-200"
                     >
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors">
+                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc] transition-colors">
                           {exp.title}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">

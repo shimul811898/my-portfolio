@@ -143,7 +143,7 @@ export default function CertificationsPage() {
               className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-4
               ${
                 dark
-                  ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                  ? "bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/30"
                   : "bg-blue-50 text-blue-700 border border-blue-200"
               }`}
             >
@@ -155,7 +155,7 @@ export default function CertificationsPage() {
                 className={`bg-clip-text text-transparent bg-gradient-to-r
                 ${
                   dark
-                    ? "from-cyan-400 via-blue-500 to-indigo-400"
+                    ? "from-[#a9e0fc] via-[#9cddfd] to-[#8fd9fc]"
                     : "from-blue-600 via-indigo-600 to-cyan-600"
                 }`}
               >
@@ -180,7 +180,7 @@ export default function CertificationsPage() {
                 className={`border rounded-3xl p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all duration-300
                   ${
                     dark
-                      ? "bg-white/5 border-white/10 text-white"
+                      ? "bg-[#081520]/70 border-[#9cddfd]/20 hover:border-[#a9e0fc]/50 text-white"
                       : "bg-white border-slate-200/80 text-slate-800"
                   }`}
               >
@@ -200,7 +200,7 @@ export default function CertificationsPage() {
           </div>
 
           {/* FILTER TABS */}
-          <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200/40 dark:border-slate-800/40 pb-5">
+          <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200/40 dark:border-[#9cddfd]/15 pb-5">
             {filters.map((filter) => (
               <button
                 key={filter}
@@ -209,10 +209,10 @@ export default function CertificationsPage() {
                   ${
                     activeFilter === filter
                       ? dark
-                        ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                        ? "bg-[#9cddfd]/15 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-[0_0_20px_rgba(156,221,253,0.18)]"
                         : "bg-blue-600 text-white shadow-md shadow-blue-500/10"
                       : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5 border border-transparent"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10 border border-transparent"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 border border-transparent"
                   }`}
               >
@@ -363,7 +363,7 @@ export default function CertificationsPage() {
                           className={`text-xl md:text-2xl font-bold tracking-tight leading-snug mb-3 transition-colors
                           ${
                             dark
-                              ? "text-blue-400 hover:text-cyan-300"
+                              ? "text-[#a9e0fc] hover:text-white"
                               : "text-blue-600 hover:text-blue-700"
                           }`}
                         >
@@ -388,7 +388,7 @@ export default function CertificationsPage() {
                                 className={`text-[10px] font-mono px-2.5 py-1 rounded-md font-medium border
                                 ${
                                   dark
-                                    ? "bg-white/5 text-slate-300 border-white/5"
+                                    ? "bg-[#9cddfd]/5 text-slate-300 border-[#9cddfd]/15"
                                     : "bg-slate-50 text-slate-600 border-slate-100"
                                 }`}
                               >
@@ -402,17 +402,17 @@ export default function CertificationsPage() {
                         <div
                           className={`pt-3 border-t text-xs flex flex-wrap items-center justify-between gap-2 ${
                             dark
-                              ? "border-slate-800 text-slate-400"
+                              ? "border-[#9cddfd]/15 text-slate-400"
                               : "border-slate-100 text-slate-500"
                           }`}
                         >
                           <div className="flex items-center gap-1.5">
-                            <Building className="w-3.5 h-3.5 text-blue-500" />
+                            <Building className="w-3.5 h-3.5 text-[#9cddfd]" />
                             <span>{item.issuedBy}</span>
                           </div>
                           {item.date && (
                             <div className="flex items-center gap-1.5 font-mono">
-                              <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+                              <Calendar className="w-3.5 h-3.5 text-[#a9e0fc]" />
                               <span>{item.date}</span>
                             </div>
                           )}
@@ -429,7 +429,7 @@ export default function CertificationsPage() {
                             className={`inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl border transition-all duration-300
                             ${
                               dark
-                                ? "bg-white/5 hover:bg-white/10 border-white/10 text-cyan-400 hover:border-cyan-500/40"
+                                ? "bg-[#9cddfd]/10 hover:bg-[#a9e0fc] border-[#9cddfd]/30 text-[#a9e0fc] hover:text-slate-950 hover:border-transparent"
                                 : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-blue-600 hover:border-blue-400"
                             }`}
                           >

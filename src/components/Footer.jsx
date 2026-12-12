@@ -24,7 +24,7 @@ const Footer = () => {
                     {/* Brand Info */}
                     <div className="space-y-4 sm:space-y-6">
                         <h2 className={`text-2xl sm:text-3xl font-black ${dark ? "text-white" : "text-slate-900"}`}>
-                            Shimul<span className="text-cyan-500">.dev</span>
+                            Shimul<span className={dark ? "text-[#9cddfd]" : "text-blue-600"}>.dev</span>
                         </h2>
                         <p className="text-sm leading-relaxed max-w-sm">MERN Stack Developer building scalable web applications.</p>
                     </div>
@@ -37,7 +37,7 @@ const Footer = () => {
                                 <li key={item}>
                                     <Link
                                         href={item === "Home" ? "/" : `/#${item.toLowerCase()}`}
-                                        className="hover:text-cyan-500 transition-colors inline-block"
+                                        className={`transition-colors inline-block ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}
                                     >
                                         {item}
                                     </Link>
@@ -51,7 +51,7 @@ const Footer = () => {
                         <h3 className={`font-bold mb-4 sm:mb-6 ${dark ? "text-white" : "text-slate-900"}`}>Services</h3>
                         <ul className="space-y-2.5 sm:space-y-3 text-sm">
                             {["Frontend", "Next.js", "UI/UX", "API Dev"].map((s) => (
-                                <li key={s} className="hover:text-cyan-500 transition-colors cursor-default">
+                                <li key={s} className={`transition-colors cursor-default ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}>
                                     {s}
                                 </li>
                             ))}
@@ -61,9 +61,9 @@ const Footer = () => {
                     {/* Contact */}
                     <div className="space-y-4 text-sm">
                         <h3 className={`font-bold ${dark ? "text-white" : "text-slate-900"}`}>Contact</h3>
-                        <p className="text-slate-400">Gazipur, Dhaka, Bangladesh</p>
+                        <p className={dark ? "text-slate-400" : "text-slate-600"}>Gazipur, Dhaka, Bangladesh</p>
                         <p className="break-all">
-                            <a href="mailto:mahafuzur181163@gmail.com" className="hover:text-cyan-500 transition-colors">
+                            <a href="mailto:mahafuzur181163@gmail.com" className={`transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}>
                                 mahafuzur181163@gmail.com
                             </a>
                         </p>
@@ -82,10 +82,10 @@ const Footer = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={social.label}
-                                        className={`w-10 h-10 flex items-center justify-center rounded-xl border hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-sm
+                                        className={`w-10 h-10 flex items-center justify-center rounded-xl border hover:-translate-y-1 transition-all duration-300 shadow-sm
                                             ${dark
-                                                ? "border-slate-800 bg-slate-900 text-slate-400"
-                                                : "border-slate-200 bg-white text-slate-600"
+                                                ? "border-[#9cddfd]/25 bg-[#081520]/80 text-slate-300 hover:bg-gradient-to-r hover:from-[#a9e0fc] hover:to-[#8fd9fc] hover:text-slate-950 hover:border-transparent"
+                                                : "border-slate-200 bg-white text-slate-600 hover:bg-gradient-to-r hover:from-blue-600 hover:to-sky-500 hover:text-white hover:border-transparent"
                                             }`}
                                     >
                                         {social.icon}
@@ -98,14 +98,14 @@ const Footer = () => {
             </div>
 
             <div className="px-6 sm:px-10 lg:px-16 pb-8">
-                <div className={`pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs ${dark ? "border-slate-800 text-slate-500" : "border-slate-200 text-slate-400"}`}>
+                <div className={`pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs ${dark ? "border-[#9cddfd]/15 text-slate-400" : "border-slate-200 text-slate-400"}`}>
                     <p className="text-center sm:text-left">© 2026 Shimul.dev — All rights reserved.</p>
 
                     <div className="flex items-center gap-6 flex-wrap justify-center sm:justify-end w-full sm:w-auto">
-                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-slate-300" : "hover:text-slate-600"}`}>
+                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-slate-600"}`}>
                             Privacy Policy
                         </Link>
-                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-slate-300" : "hover:text-slate-600"}`}>
+                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-slate-600"}`}>
                             Terms
                         </Link>
                     </div>

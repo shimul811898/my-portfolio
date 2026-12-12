@@ -101,13 +101,13 @@ export default function Hero() {
         
         <div className="space-y-8 max-w-xl lg:col-span-7 order-last lg:order-first text-center lg:text-left">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/30 text-blue-600 dark:text-blue-400 font-medium text-sm shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-[#9cddfd]/10 border border-blue-100 dark:border-[#9cddfd]/30 text-blue-600 dark:text-[#a9e0fc] font-medium text-sm shadow-sm">
               <span>Hello Mate</span>
               <span className="animate-bounce inline-block">👋</span>
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-slate-900 dark:text-white">
-              I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 dark:from-blue-400 dark:to-cyan-400">MAHAFUZUR RAHMAN SHIMUL</span>
+              I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 dark:from-[#a9e0fc] dark:via-[#9cddfd] dark:to-[#8fd9fc]">MAHAFUZUR RAHMAN SHIMUL</span>
               <span className="block text-2xl sm:text-3xl lg:text-4xl font-bold mt-3 text-slate-700 dark:text-slate-300">
                 A MERN Stack Web Developer
               </span>
@@ -121,7 +121,7 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row mb-8 items-center justify-center lg:justify-start gap-4 pt-2 ">
             <a 
               href="mailto:mahafuzur181163@gmail.com?subject=Hi Shimul, Let's Connect!&body=Hello Shimul,"
-              className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-blue-500/20 dark:shadow-none hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group text-center"
+              className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 dark:from-[#a9e0fc] dark:to-[#8fd9fc] dark:hover:from-[#bae6fd] dark:hover:to-[#9cddfd] text-white dark:text-slate-950 font-semibold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-blue-500/20 dark:shadow-[#9cddfd]/20 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group text-center"
             >
               Contact Me
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -132,7 +132,7 @@ export default function Hero() {
               download="Md_Mahafuzur_Rahman_Shimul_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto  border border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-900/80 text-slate-700 dark:text-slate-300 font-semibold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-all backdrop-blur-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center"
+              className="w-full sm:w-auto border border-slate-200 dark:border-[#9cddfd]/25 hover:bg-slate-100/80 dark:bg-[#081520]/50 dark:hover:bg-[#9cddfd]/15 dark:hover:border-[#a9e0fc]/50 text-slate-700 dark:text-slate-200 dark:hover:text-[#a9e0fc] font-semibold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-all backdrop-blur-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center"
             >
               Download Resume
               <Download className="w-4 h-4 " />
@@ -150,7 +150,7 @@ export default function Hero() {
                 key={icon.name}
                 positionClasses={icon.positionClasses}
                 delay={icon.delay}
-                containerClass="pointer-events-auto p-2.5 rounded-xl bg-white dark:bg-slate-900 shadow-md border border-slate-100 dark:border-slate-800 flex flex-col items-center group relative cursor-pointer"
+                containerClass="pointer-events-auto p-2.5 rounded-xl bg-white dark:bg-[#081520]/90 shadow-md border border-slate-100 dark:border-[#9cddfd]/25 hover:dark:border-[#a9e0fc]/60 flex flex-col items-center group relative cursor-pointer transition-colors"
               >
                 {icon.svg}
 

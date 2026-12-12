@@ -148,7 +148,7 @@ export default function GitHubPage() {
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto ">
             <h2 className={`text-xs uppercase font-mono font-bold tracking-[0.2em] mb-3
-              ${dark ? "text-cyan-400" : "text-blue-600"}`}>
+              ${dark ? "text-[#9cddfd]" : "text-blue-600"}`}>
               Activity & Metrics
             </h2>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
@@ -201,14 +201,14 @@ export default function GitHubPage() {
                 : "bg-white border-slate-200/80"}`}
           >
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-              <GithubIcon className="w-5 h-5 text-cyan-400" />
+              <GithubIcon className={`w-5 h-5 ${dark ? "text-[#9cddfd]" : "text-blue-600"}`} />
               Contribution Calendar
             </h3>
             
             <div className="overflow-x-auto pb-4">
               <div className="min-w-[800px] flex justify-center">
                 <img 
-                  src={`https://ghchart.rshah.org/${dark ? "06b6d4" : "2563eb"}/shimul811898`} 
+                  src={`https://ghchart.rshah.org/${dark ? "8fd9fc" : "2563eb"}/shimul811898`} 
                   alt="Shimul GitHub Contributions Chart"
                   className="w-full max-w-[900px] select-none"
                 />
@@ -222,7 +222,7 @@ export default function GitHubPage() {
                 href="https://github.com/shimul811898"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center gap-1 hover:underline ${dark ? "text-cyan-400" : "text-blue-600"}`}
+                className={`flex items-center gap-1 hover:underline ${dark ? "text-[#a9e0fc]" : "text-blue-600"}`}
               >
                 View Profile <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
@@ -298,7 +298,7 @@ export default function GitHubPage() {
             >
               <div>
                 <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-                  <Code className="w-5 h-5 text-purple-500" />
+                  <Code className={`w-5 h-5 ${dark ? "text-[#9cddfd]" : "text-blue-600"}`} />
                   Most Used Languages
                 </h3>
 
@@ -318,9 +318,9 @@ export default function GitHubPage() {
                             <span>{lang}</span>
                             <span>{percentage}%</span>
                           </div>
-                          <div className={`w-full h-2 rounded-full overflow-hidden ${dark ? "bg-slate-800" : "bg-slate-100"}`}>
+                          <div className={`w-full h-2 rounded-full overflow-hidden ${dark ? "bg-slate-800/80" : "bg-slate-100"}`}>
                             <div 
-                              className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" 
+                              className={`h-full rounded-full bg-gradient-to-r ${dark ? "from-[#8fd9fc] to-[#a9e0fc]" : "from-blue-600 to-sky-400"}`} 
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
@@ -340,7 +340,7 @@ export default function GitHubPage() {
           {/* Top Repositories Section */}
           <div>
             <h3 className="text-2xl font-bold mb-8 flex items-center gap-2">
-              <Layers className="w-6 h-6 text-cyan-400" />
+              <Layers className={`w-6 h-6 ${dark ? "text-[#9cddfd]" : "text-blue-600"}`} />
               Top Active Repositories
             </h3>
 
@@ -375,7 +375,7 @@ export default function GitHubPage() {
                       <div className="flex items-center justify-between mb-3">
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border
                           ${dark 
-                            ? "bg-white/5 border-white/5 text-cyan-400" 
+                            ? "bg-[#9cddfd]/10 border-[#9cddfd]/20 text-[#a9e0fc]" 
                             : "bg-slate-50 border-slate-100 text-blue-600"
                           }`}
                         >
@@ -388,11 +388,11 @@ export default function GitHubPage() {
                           rel="noopener noreferrer"
                           className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         >
-                          <ArrowUpRight className={`w-4 h-4 ${dark ? "text-cyan-400" : "text-blue-600"}`} />
+                          <ArrowUpRight className={`w-4 h-4 ${dark ? "text-[#a9e0fc]" : "text-blue-600"}`} />
                         </a>
                       </div>
 
-                      <h4 className="text-lg font-bold mb-2 tracking-tight group-hover:text-cyan-400 transition-colors line-clamp-1">
+                      <h4 className="text-lg font-bold mb-2 tracking-tight group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc] transition-colors line-clamp-1">
                         {repo.name}
                       </h4>
                       <p className={`text-xs leading-relaxed mb-6 line-clamp-2 ${dark ? "text-slate-400" : "text-slate-600"}`}>

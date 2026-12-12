@@ -85,7 +85,7 @@ export default function ProjectsPage() {
               className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-4
             ${
               dark
-                ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                ? "bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/30"
                 : "bg-blue-50 text-blue-700 border border-blue-100"
             }`}
             >
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
                 className={`bg-clip-text text-transparent bg-gradient-to-r
               ${
                 dark
-                  ? "from-cyan-400 to-blue-500"
+                  ? "from-[#a9e0fc] via-[#9cddfd] to-[#8fd9fc]"
                   : "from-blue-600 to-indigo-600"
               }`}
               >
@@ -114,19 +114,19 @@ export default function ProjectsPage() {
             </p>
           </section>
 
-          <div className="flex flex-wrap items-center gap-2 mb-12 border-b border-slate-200/40 dark:border-slate-800/40 pb-5">
+          <div className="flex flex-wrap items-center gap-2 mb-12 border-b border-slate-200/40 dark:border-[#9cddfd]/15 pb-5">
             {filters.map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`text-xs font-mono font-bold tracking-wider uppercase px-4 py-2 rounded-xl transition-all duration-300
+                className={`text-xs font-mono font-bold tracking-wider uppercase px-4 py-2 rounded-xl transition-all duration-300 cursor-pointer
                 ${
                   activeFilter === filter
                     ? dark
-                      ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                      ? "bg-[#9cddfd]/15 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-[0_0_20px_rgba(156,221,253,0.18)]"
                       : "bg-blue-600 text-white shadow-md shadow-blue-500/10"
                     : dark
-                    ? "text-slate-400 hover:text-white hover:bg-white/5 border border-transparent"
+                    ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10 border border-transparent"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 border border-transparent"
                 }`}
               >
@@ -240,7 +240,7 @@ export default function ProjectsPage() {
                           className={`absolute top-4 right-4 p-2.5 rounded-full border opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300 z-20
                           ${
                             dark
-                              ? "bg-slate-950/80 text-cyan-400 border-white/10"
+                              ? "bg-[#06131f]/90 text-[#a9e0fc] border-[#9cddfd]/30 hover:bg-[#9cddfd] hover:text-slate-950"
                               : "bg-white/90 text-blue-600 border-slate-200"
                           }`}
                         >
@@ -253,13 +253,13 @@ export default function ProjectsPage() {
                       <div className="flex items-center justify-between mb-3">
                         <span
                           className={`text-[10px] tracking-widest font-mono font-bold uppercase
-                          ${dark ? "text-cyan-400" : "text-blue-600"}`}
+                          ${dark ? "text-[#9cddfd]" : "text-blue-600"}`}
                         >
                           {project.category}
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-bold mb-2 tracking-tight group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                      <h3 className="text-xl font-bold mb-2 tracking-tight group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc] transition-colors">
                         {project.title}
                       </h3>
 
@@ -279,7 +279,7 @@ export default function ProjectsPage() {
                               className={`text-[10px] font-mono px-2.5 py-1 rounded-md font-medium border
                               ${
                                 dark
-                                  ? "bg-white/5 text-slate-300 border-white/5"
+                                  ? "bg-[#9cddfd]/5 text-slate-300 border-[#9cddfd]/15"
                                   : "bg-slate-50 text-slate-600 border-slate-100"
                               }`}
                             >
@@ -290,7 +290,7 @@ export default function ProjectsPage() {
 
                       <div
                         className={`flex items-center gap-4 pt-4 border-t ${
-                          dark ? "border-white/5" : "border-slate-100"
+                          dark ? "border-[#9cddfd]/10" : "border-slate-100"
                         }`}
                       >
                         {project.liveUrl && (
@@ -301,7 +301,7 @@ export default function ProjectsPage() {
                             className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
-                                ? "text-slate-200 hover:text-cyan-400"
+                                ? "text-slate-200 hover:text-[#a9e0fc]"
                                 : "text-slate-800 hover:text-blue-600"
                             }`}
                           >
@@ -316,7 +316,7 @@ export default function ProjectsPage() {
                             className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
-                                ? "text-slate-400 hover:text-white"
+                                ? "text-slate-400 hover:text-[#a9e0fc]"
                                 : "text-slate-500 hover:text-slate-800"
                             }`}
                           >
@@ -334,7 +334,7 @@ export default function ProjectsPage() {
                             className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
-                                ? "text-slate-400 hover:text-white"
+                                ? "text-slate-400 hover:text-[#a9e0fc]"
                                 : "text-slate-500 hover:text-slate-800"
                             }`}
                           >
@@ -360,7 +360,7 @@ export default function ProjectsPage() {
               className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-1 active:scale-95 shadow-[0_4px_20px_rgba(0,0,0,0.1)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)]
               ${
                 dark
-                  ? "bg-slate-900 hover:bg-slate-850 text-white border border-white/10 hover:border-white/20"
+                  ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] hover:from-[#bae6fd] hover:to-[#9cddfd] text-slate-950 shadow-[#9cddfd]/20"
                   : "bg-[#0f172a] hover:bg-[#1e293b] text-white"
               }`}
             >

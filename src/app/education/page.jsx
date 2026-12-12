@@ -146,7 +146,7 @@ export default function EducationPage() {
             <div
               className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-4 ${
                 dark
-                  ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                  ? "bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/30"
                   : "bg-blue-50 text-blue-700 border border-blue-100"
               }`}
             >
@@ -156,7 +156,7 @@ export default function EducationPage() {
               Education &{" "}
               <span
                 className={`bg-clip-text text-transparent bg-gradient-to-r ${
-                  dark ? "from-cyan-400 to-blue-500" : "from-blue-600 to-indigo-600"
+                  dark ? "from-[#a9e0fc] via-[#9cddfd] to-[#8fd9fc]" : "from-blue-600 to-indigo-600"
                 }`}
               >
                 Qualifications
@@ -168,7 +168,7 @@ export default function EducationPage() {
           </section>
 
           {/* ── TABS FILTER ───────────────────────────────── */}
-          <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200/40 dark:border-slate-800/40 pb-5">
+          <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200/40 dark:border-[#9cddfd]/15 pb-5">
             {["All", "Current", "Completed", "Certification"].map((tab) => (
               <button
                 key={tab}
@@ -176,10 +176,10 @@ export default function EducationPage() {
                 className={`text-xs font-mono font-bold tracking-wider uppercase px-4 py-2 rounded-xl transition-all duration-300 active:scale-95 cursor-pointer ${
                   eduFilter === tab
                     ? dark
-                      ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                      ? "bg-[#9cddfd]/15 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-[0_0_20px_rgba(156,221,253,0.18)]"
                       : "bg-blue-600 text-white shadow-md shadow-blue-500/10"
                     : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5 border border-transparent"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10 border border-transparent"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 border border-transparent"
                 }`}
               >
@@ -193,7 +193,7 @@ export default function EducationPage() {
               <div
                 key={stat.label}
                 className={`border rounded-3xl p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all duration-300 ${
-                  dark ? "bg-white/5 border-white/10 text-white" : "bg-white border-slate-200/80 text-slate-800"
+                  dark ? "bg-[#081520]/70 border-[#9cddfd]/20 hover:border-[#a9e0fc]/50 text-white" : "bg-white border-slate-200/80 text-slate-800"
                 }`}
               >
                 <div className={`p-2.5 rounded-2xl ${stat.color} mb-3 flex items-center justify-center`}>
@@ -259,10 +259,10 @@ export default function EducationPage() {
                       {/* Bottom Location Bar inside Preview */}
                       <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[10px] text-slate-300/75">
                         <span className="inline-flex items-center gap-1 truncate">
-                          <MapPin className="w-3 h-3 text-cyan-400 shrink-0" />
+                          <MapPin className="w-3 h-3 text-[#9cddfd] shrink-0" />
                           <span className="truncate">{item.location}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1 text-amber-300 font-semibold shrink-0">
+                        <span className="inline-flex items-center gap-1 text-[#a9e0fc] font-semibold shrink-0">
                           {renderCardIcon(item.iconType)}
                         </span>
                       </div>
@@ -272,7 +272,7 @@ export default function EducationPage() {
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <span
                         className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
-                          dark ? "text-emerald-400" : "text-emerald-600"
+                          dark ? "text-[#9cddfd]" : "text-sky-600"
                         }`}
                       >
                         {item.eyebrow}
@@ -290,7 +290,7 @@ export default function EducationPage() {
                     <h3
                       className={`text-xl font-extrabold tracking-tight leading-snug mb-2 transition-colors ${
                         dark
-                          ? "text-white group-hover:text-cyan-300"
+                          ? "text-white group-hover:text-[#a9e0fc]"
                           : "text-slate-900 group-hover:text-blue-600"
                       }`}
                     >
@@ -313,7 +313,7 @@ export default function EducationPage() {
                           key={tag}
                           className={`text-[10px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border transition-colors ${
                             dark
-                              ? "border-white/20 text-slate-200 bg-white/[0.02] group-hover:border-white/30"
+                              ? "border-[#9cddfd]/25 text-slate-200 bg-[#9cddfd]/[0.04] group-hover:border-[#a9e0fc]/50"
                               : "border-slate-300 text-slate-700 bg-slate-50"
                           }`}
                         >
@@ -328,11 +328,11 @@ export default function EducationPage() {
                     <span
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-bold uppercase tracking-wider ${
                         dark
-                          ? "border-white/20 bg-white/[0.03] text-slate-200"
+                          ? "border-[#9cddfd]/25 bg-[#9cddfd]/[0.05] text-slate-200"
                           : "border-slate-300 bg-slate-100 text-slate-800"
                       }`}
                     >
-                      <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+                      <Calendar className="w-3.5 h-3.5 text-[#9cddfd]" />
                       <span>{item.duration}</span>
                     </span>
 

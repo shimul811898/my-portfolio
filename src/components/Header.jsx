@@ -194,16 +194,16 @@ export default function Header() {
                 className={`relative px-4 py-2 rounded-full transition-all duration-300 group cursor-pointer
                   ${
                     active
-                      ? "text-blue-600 dark:text-cyan-400 font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                      ? "text-blue-600 dark:text-[#a9e0fc] font-semibold"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-[#a9e0fc]"
                   }`}
               >
                 <span
                   className={`absolute inset-0 rounded-full -z-10 transition-all duration-300
                   ${
                     active
-                      ? "bg-blue-500/10 dark:bg-cyan-500/10 opacity-100 scale-100"
-                      : "bg-slate-100 dark:bg-slate-800/60 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100"
+                      ? "bg-blue-500/10 dark:bg-[#9cddfd]/15 opacity-100 scale-100"
+                      : "bg-slate-100 dark:bg-[#9cddfd]/10 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100"
                   }`}
                 />
                 <span className="relative z-10">{link.label}</span>
@@ -224,22 +224,22 @@ export default function Header() {
               className={`relative px-4 py-2 rounded-full transition-all duration-300 group flex items-center gap-1.5 cursor-pointer outline-none
                 ${
                   isDropdownActive || dropdownOpen
-                    ? "text-blue-600 dark:text-cyan-400 font-semibold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                    ? "text-blue-600 dark:text-[#a9e0fc] font-semibold"
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-[#a9e0fc]"
                 }`}
             >
               <span
                 className={`absolute inset-0 rounded-full -z-10 transition-all duration-300
                 ${
                   isDropdownActive || dropdownOpen
-                    ? "bg-blue-500/10 dark:bg-cyan-500/10 opacity-100 scale-100"
-                    : "bg-slate-100 dark:bg-slate-800/60 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100"
+                    ? "bg-blue-500/10 dark:bg-[#9cddfd]/15 opacity-100 scale-100"
+                    : "bg-slate-100 dark:bg-[#9cddfd]/10 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100"
                 }`}
               />
               <span className="relative z-10">More</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  dropdownOpen ? "rotate-180 text-blue-600 dark:text-cyan-400" : ""
+                  dropdownOpen ? "rotate-180 text-blue-600 dark:text-[#a9e0fc]" : ""
                 }`}
               />
             </button>
@@ -252,7 +252,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl shadow-slate-900/15 dark:shadow-black/70 p-2 z-50"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 rounded-2xl border border-slate-200/80 dark:border-[#9cddfd]/25 bg-white/95 dark:bg-[#06131f]/95 backdrop-blur-2xl shadow-2xl shadow-slate-900/15 dark:shadow-black/70 p-2 z-50"
                 >
                   <div className="space-y-1">
                     {dropdownLinks.map((link) => {
@@ -266,8 +266,8 @@ export default function Header() {
                           className={`flex items-start gap-3 p-2.5 rounded-xl transition-all duration-200 group
                             ${
                               active
-                                ? "bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400"
-                                : "hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300"
+                                ? "bg-blue-500/10 dark:bg-[#9cddfd]/15 text-blue-600 dark:text-[#a9e0fc]"
+                                : "hover:bg-slate-100 dark:hover:bg-[#9cddfd]/10 text-slate-700 dark:text-slate-300"
                             }`}
                         >
                           <div
@@ -280,14 +280,14 @@ export default function Header() {
                               <span
                                 className={`text-xs font-bold tracking-tight ${
                                   active
-                                    ? "text-blue-600 dark:text-cyan-400"
-                                    : "text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-cyan-400"
+                                    ? "text-blue-600 dark:text-[#a9e0fc]"
+                                    : "text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc]"
                                 }`}
                               >
                                 {link.label}
                               </span>
                               {active && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-cyan-400" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-[#a9e0fc]" />
                               )}
                             </div>
                             <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
@@ -310,11 +310,11 @@ export default function Header() {
               className={`relative px-3.5 py-1.5 rounded-full transition-all duration-300 group flex items-center gap-1.5 cursor-pointer ml-2 text-xs font-bold uppercase tracking-wider
                 ${
                   pathname === "/admin"
-                    ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.3)]"
-                    : "bg-purple-500/10 text-purple-400 border border-purple-500/20 hover:bg-purple-500/20"
+                    ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/50 shadow-[0_0_15px_rgba(156,221,253,0.28)]"
+                    : "bg-[#9cddfd]/10 text-[#9cddfd] border border-[#9cddfd]/25 hover:bg-[#9cddfd]/20"
                 }`}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#a9e0fc]" />
               <span>Dashboard</span>
             </Link>
           )}
@@ -323,7 +323,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href="mailto:mahafuzur181163@gmail.com"
-            className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:bg-blue-600 hover:text-white dark:hover:bg-cyan-500 dark:hover:text-slate-950 hover:border-transparent dark:hover:border-transparent transition-all duration-300 hover:-translate-y-0.5"
+            className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#9cddfd]/25 bg-slate-50/50 dark:bg-[#081520]/60 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white dark:hover:bg-[#a9e0fc] dark:hover:text-slate-950 hover:border-transparent dark:hover:border-transparent transition-all duration-300 hover:-translate-y-0.5"
           >
             <Mail className="w-4 h-4" />
             <span>Get In Touch</span>
@@ -332,14 +332,10 @@ export default function Header() {
           {session ? (
             <Link
               href={isAdmin ? "/admin" : "/login"}
-              className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-2.5 rounded-xl border transition-all ${
-                isAdmin
-                  ? "border-purple-500/30 bg-purple-500/10 text-purple-300 hover:bg-purple-500/20"
-                  : "border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
-              }`}
+              className="flex items-center gap-2 text-xs font-semibold px-3.5 py-2.5 rounded-xl border transition-all border-[#9cddfd]/30 bg-[#9cddfd]/10 text-[#a9e0fc] hover:bg-[#9cddfd]/20"
             >
               {isAdmin ? (
-                <ShieldCheck className="w-4 h-4 text-purple-400" />
+                <ShieldCheck className="w-4 h-4 text-[#a9e0fc]" />
               ) : (
                 <User className="w-4 h-4" />
               )}
@@ -350,7 +346,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:border-blue-500 dark:hover:border-cyan-400 transition-all"
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-[#9cddfd]/25 bg-slate-50/50 dark:bg-[#081520]/60 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-[#a9e0fc] hover:border-blue-500 dark:hover:border-[#a9e0fc]/60 transition-all"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Login</span>
@@ -361,13 +357,13 @@ export default function Header() {
         <div className="flex md:hidden items-center gap-3">
           <Link
             href={isAdmin ? "/admin" : "/login"}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/50"
+            className="p-2.5 rounded-xl border border-slate-200 dark:border-[#9cddfd]/25 text-slate-700 dark:text-slate-200 bg-slate-50/50 dark:bg-[#081520]/60"
             aria-label="Account"
           >
             {isAdmin ? (
-              <ShieldCheck className="w-4 h-4 text-purple-400" />
+              <ShieldCheck className="w-4 h-4 text-[#a9e0fc]" />
             ) : session ? (
-              <User className="w-4 h-4 text-cyan-400" />
+              <User className="w-4 h-4 text-[#a9e0fc]" />
             ) : (
               <LogIn className="w-4 h-4" />
             )}
@@ -375,7 +371,7 @@ export default function Header() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/50 hover:text-blue-600 dark:hover:text-cyan-400 focus:outline-none transition-colors"
+            className="p-2.5 rounded-xl border border-slate-200 dark:border-[#9cddfd]/25 text-slate-700 dark:text-slate-200 bg-slate-50/50 dark:bg-[#081520]/60 hover:text-blue-600 dark:hover:text-[#a9e0fc] focus:outline-none transition-colors"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? (
@@ -407,9 +403,9 @@ export default function Header() {
             <Link
               href="/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 py-3 px-4 rounded-xl text-sm font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 mb-2"
+              className="flex items-center gap-2.5 py-3 px-4 rounded-xl text-sm font-bold bg-[#9cddfd]/15 text-[#a9e0fc] border border-[#9cddfd]/30 mb-2"
             >
-              <ShieldCheck className="w-4 h-4 text-purple-400" />
+              <ShieldCheck className="w-4 h-4 text-[#a9e0fc]" />
               <span>Admin Dashboard</span>
             </Link>
           )}
@@ -425,8 +421,8 @@ export default function Header() {
                 className={`text-base font-medium py-2.5 px-4 rounded-xl transition-all cursor-pointer
                   ${
                     active
-                      ? "bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
+                      ? "bg-blue-500/10 dark:bg-[#9cddfd]/15 text-blue-600 dark:text-[#a9e0fc] font-semibold"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#9cddfd]/10 hover:text-slate-900 dark:hover:text-[#a9e0fc]"
                   }`}
               >
                 {link.label}
@@ -435,7 +431,7 @@ export default function Header() {
           })}
 
           {/* Dropdown items for mobile */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800/60">
+          <div className="pt-2 border-t border-slate-100 dark:border-[#9cddfd]/15">
             <span className="px-4 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
               More Sections
             </span>
@@ -451,11 +447,11 @@ export default function Header() {
                     className={`flex items-center gap-3 py-2 px-4 rounded-xl transition-all
                       ${
                         active
-                          ? "bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 font-semibold"
-                          : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
+                          ? "bg-blue-500/10 dark:bg-[#9cddfd]/15 text-blue-600 dark:text-[#a9e0fc] font-semibold"
+                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#9cddfd]/10 hover:text-slate-900 dark:hover:text-[#a9e0fc]"
                       }`}
                   >
-                    <IconComponent className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                    <IconComponent className="w-4 h-4 text-slate-500 dark:text-[#9cddfd]/80" />
                     <span className="text-sm font-medium">{link.label}</span>
                   </Link>
                 );
@@ -463,18 +459,14 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800/60 flex flex-col gap-2">
+          <div className="pt-4 mt-2 border-t border-slate-100 dark:border-[#9cddfd]/15 flex flex-col gap-2">
             <Link
               href={isAdmin ? "/admin" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 py-3 px-4 text-sm font-semibold rounded-xl ${
-                isAdmin
-                  ? "text-purple-300 bg-purple-500/10 border border-purple-500/20"
-                  : "text-blue-600 dark:text-cyan-400 bg-blue-500/10 dark:bg-cyan-500/10"
-              }`}
+              className="flex items-center gap-2 py-3 px-4 text-sm font-semibold rounded-xl text-blue-600 dark:text-[#a9e0fc] bg-blue-500/10 dark:bg-[#9cddfd]/15 border border-transparent dark:border-[#9cddfd]/25"
             >
               {isAdmin ? (
-                <ShieldCheck className="w-4 h-4 text-purple-400" />
+                <ShieldCheck className="w-4 h-4 text-[#a9e0fc]" />
               ) : session ? (
                 <User className="w-4 h-4" />
               ) : (
@@ -491,9 +483,9 @@ export default function Header() {
 
             <a
               href="mailto:mahafuzur181163@gmail.com"
-              className="flex items-center gap-3 py-3 px-4 text-sm font-medium text-slate-700 dark:text-slate-300 rounded-xl bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800/50"
+              className="flex items-center gap-3 py-3 px-4 text-sm font-medium text-slate-700 dark:text-slate-200 rounded-xl bg-slate-50 dark:bg-[#081520]/60 border border-slate-100 dark:border-[#9cddfd]/20 hover:dark:border-[#a9e0fc]/50 transition-colors"
             >
-              <Mail className="text-blue-500 dark:text-cyan-400 w-4 h-4" />
+              <Mail className="text-blue-500 dark:text-[#a9e0fc] w-4 h-4" />
               <span className="truncate">mahafuzur181163@gmail.com</span>
             </a>
           </div>

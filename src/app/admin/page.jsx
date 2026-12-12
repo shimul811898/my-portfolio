@@ -386,27 +386,27 @@ export default function AdminPage() {
         <main className="max-w-6xl mx-auto px-6">
           {sessionLoading ? (
             <div className="flex flex-col items-center justify-center py-32">
-              <Loader2 className="w-10 h-10 animate-spin text-purple-500 mb-4" />
+              <Loader2 className="w-10 h-10 animate-spin text-[#9cddfd] mb-4" />
               <p className="text-sm font-mono text-slate-400">Verifying admin credentials...</p>
             </div>
           ) : !isAdmin ? (
             <div className="max-w-md mx-auto my-16 text-center">
               <div
                 className={`p-8 rounded-3xl border shadow-2xl backdrop-blur-xl ${
-                  dark ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"
+                  dark ? "border-[#9cddfd]/20 bg-[#081520]/80" : "border-slate-200 bg-white"
                 }`}
               >
-                <div className="w-16 h-16 mx-auto rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center mb-5">
+                <div className="w-16 h-16 mx-auto rounded-full bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/25 flex items-center justify-center mb-5">
                   <Lock className="w-8 h-8" />
                 </div>
                 <h2 className="text-2xl font-bold mb-2">Admin Access Required</h2>
                 <p className={`text-xs mb-6 ${dark ? "text-slate-400" : "text-slate-500"}`}>
                   This dashboard is restricted to authorized portfolio administrators (
-                  <span className="font-semibold text-purple-400">{ADMIN_EMAIL}</span>).
+                  <span className="font-semibold text-[#a9e0fc]">{ADMIN_EMAIL}</span>).
                 </p>
                 <Link
                   href="/login"
-                  className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 to-indigo-600 text-white flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
+                  className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
                 >
                   <ShieldCheck className="w-4 h-4" /> Go to Admin Login
                 </Link>
@@ -415,9 +415,9 @@ export default function AdminPage() {
           ) : (
             <>
               {/* Admin Top Header */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-8 border-b border-slate-200/50 dark:border-slate-800/50 gap-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-8 border-b border-slate-200/50 dark:border-[#9cddfd]/15 gap-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-3 bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-3 bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/25">
                     <ShieldCheck className="w-3.5 h-3.5" /> Admin Control Panel
                   </div>
                   <h1 className="text-3xl md:text-4xl font-black tracking-tight">
@@ -429,7 +429,7 @@ export default function AdminPage() {
                     }`}
                   >
                     Logged in as{" "}
-                    <span className="font-semibold text-purple-400">
+                    <span className="font-semibold text-[#a9e0fc]">
                       {session.user.email}
                     </span>{" "}
                     (Admin)
@@ -443,20 +443,20 @@ export default function AdminPage() {
                       fetchProjects();
                     }}
                     title="Refresh Data"
-                    className={`p-2.5 rounded-xl border transition-all ${
+                    className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                       dark
-                        ? "border-white/10 bg-white/5 hover:bg-white/10 text-white"
+                        ? "border-[#9cddfd]/25 bg-[#081520]/60 hover:bg-[#9cddfd]/15 hover:border-[#a9e0fc]/50 text-white"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shadow-sm"
                     }`}
                   >
-                    <RefreshCw className={`w-4 h-4 ${loadingAnalytics ? "animate-spin text-purple-400" : ""}`} />
+                    <RefreshCw className={`w-4 h-4 ${loadingAnalytics ? "animate-spin text-[#a9e0fc]" : ""}`} />
                   </button>
                   <Link
                     href="/project"
                     className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-2
                     ${
                       dark
-                        ? "border-white/10 bg-white/5 hover:bg-white/10 text-white"
+                        ? "border-[#9cddfd]/25 bg-[#081520]/60 hover:bg-[#9cddfd]/15 hover:border-[#a9e0fc]/50 text-white"
                         : "border-slate-200 bg-white hover:bg-slate-50 text-slate-800 shadow-sm"
                     }`}
                   >
@@ -565,18 +565,18 @@ export default function AdminPage() {
               </div>
 
               {/* Navigation Tabs for Admin */}
-              <div className="flex border-b border-slate-200/50 dark:border-slate-800/50 mb-8 gap-2 overflow-x-auto pb-1">
+              <div className="flex border-b border-slate-200/50 dark:border-[#9cddfd]/15 mb-8 gap-2 overflow-x-auto pb-1">
                 <button
                   type="button"
                   onClick={() => setActiveAdminTab("overview")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer
                   ${
                     activeAdminTab === "overview"
                       ? dark
-                        ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                        : "bg-purple-600 text-white shadow"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40"
+                        : "bg-blue-600 text-white shadow"
                       : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
@@ -586,14 +586,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setActiveAdminTab("certifications")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer
                   ${
                     activeAdminTab === "certifications"
                       ? dark
-                        ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                        : "bg-purple-600 text-white shadow"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40"
+                        : "bg-blue-600 text-white shadow"
                       : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
@@ -603,14 +603,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setActiveAdminTab("users")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer
                   ${
                     activeAdminTab === "users"
                       ? dark
-                        ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                        : "bg-purple-600 text-white shadow"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40"
+                        : "bg-blue-600 text-white shadow"
                       : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
@@ -620,14 +620,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setActiveAdminTab("visits")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer
                   ${
                     activeAdminTab === "visits"
                       ? dark
-                        ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                        : "bg-purple-600 text-white shadow"
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40"
+                        : "bg-blue-600 text-white shadow"
                       : dark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5"
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
@@ -817,7 +817,7 @@ export default function AdminPage() {
                         <button
                           type="submit"
                           disabled={actionLoading}
-                          className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-95 transition-all shadow-md flex items-center justify-center gap-2"
+                          className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 hover:opacity-95 transition-all shadow-md shadow-[#9cddfd]/20 flex items-center justify-center gap-2 cursor-pointer"
                         >
                           {actionLoading ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1421,7 +1421,7 @@ export default function AdminPage() {
                         <button
                           type="submit"
                           disabled={actionLoading}
-                          className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-95 transition-all shadow-md flex items-center justify-center gap-2"
+                          className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 hover:opacity-95 transition-all shadow-md shadow-[#9cddfd]/20 flex items-center justify-center gap-2 cursor-pointer"
                         >
                           {actionLoading ? (
                             <Loader2 className="w-4 h-4 animate-spin" />

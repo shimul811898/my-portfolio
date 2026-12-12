@@ -121,8 +121,8 @@ export default function GalleryImagePicker({
         disabled={processing}
         className={`w-full py-2.5 px-3.5 rounded-xl border border-dashed text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
           dark
-            ? "border-purple-500/40 bg-purple-500/10 text-purple-300 hover:bg-purple-500/20 hover:border-purple-400"
-            : "border-purple-300 bg-purple-50/70 text-purple-700 hover:bg-purple-100/70"
+            ? "border-[#9cddfd]/40 bg-[#9cddfd]/10 text-[#a9e0fc] hover:bg-[#9cddfd]/20 hover:border-[#a9e0fc]"
+            : "border-blue-300 bg-blue-50/70 text-blue-700 hover:bg-blue-100/70"
         }`}
       >
         {processing ? (
@@ -182,8 +182,8 @@ export default function GalleryImagePicker({
         placeholder={isDataUrl ? "Gallery photo selected (or paste URL to replace)" : placeholder}
         className={`w-full px-3.5 py-2 rounded-xl text-xs border outline-none ${
           dark
-            ? "bg-white/5 border-white/10 text-white focus:border-purple-400"
-            : "bg-slate-50 border-slate-200 text-slate-900 focus:border-purple-600"
+            ? "bg-white/5 border-white/10 text-white focus:border-[#9cddfd]"
+            : "bg-slate-50 border-slate-200 text-slate-900 focus:border-blue-600"
         }`}
       />
     </div>
