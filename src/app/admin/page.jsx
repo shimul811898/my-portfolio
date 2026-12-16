@@ -392,8 +392,10 @@ export default function AdminPage() {
           ) : !isAdmin ? (
             <div className="max-w-md mx-auto my-16 text-center">
               <div
-                className={`p-8 rounded-3xl border shadow-2xl backdrop-blur-xl ${
-                  dark ? "border-[#9cddfd]/20 bg-[#081520]/80" : "border-slate-200 bg-white"
+                className={`p-8 rounded-3xl border shadow-2xl backdrop-blur-2xl ${
+                  dark
+                    ? "border-[#9cddfd]/25 bg-[#081520]/45 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]"
+                    : "border-white/75 bg-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
                 }`}
               >
                 <div className="w-16 h-16 mx-auto rounded-full bg-[#9cddfd]/10 text-[#a9e0fc] border border-[#9cddfd]/25 flex items-center justify-center mb-5">
@@ -475,10 +477,10 @@ export default function AdminPage() {
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 {/* Card 1: Total Visits */}
                 <div
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border backdrop-blur-2xl transition-all ${
                     dark
-                      ? "border-white/10 bg-white/5 hover:border-cyan-500/30"
-                      : "border-slate-200 bg-white shadow-sm hover:border-cyan-400"
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 hover:border-[#a9e0fc]/55"
+                      : "border-white/75 bg-white/55 shadow-sm hover:border-blue-400"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -498,10 +500,10 @@ export default function AdminPage() {
 
                 {/* Card 2: Unique Visitors */}
                 <div
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border backdrop-blur-2xl transition-all ${
                     dark
-                      ? "border-white/10 bg-white/5 hover:border-blue-500/30"
-                      : "border-slate-200 bg-white shadow-sm hover:border-blue-400"
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 hover:border-[#a9e0fc]/55"
+                      : "border-white/75 bg-white/55 shadow-sm hover:border-blue-400"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -520,10 +522,10 @@ export default function AdminPage() {
 
                 {/* Card 3: Total Registered Users */}
                 <div
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border backdrop-blur-2xl transition-all ${
                     dark
-                      ? "border-white/10 bg-white/5 hover:border-purple-500/30"
-                      : "border-slate-200 bg-white shadow-sm hover:border-purple-400"
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 hover:border-[#a9e0fc]/55"
+                      : "border-white/75 bg-white/55 shadow-sm hover:border-blue-400"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -542,10 +544,10 @@ export default function AdminPage() {
 
                 {/* Card 4: Logged-in Active Sessions */}
                 <div
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border backdrop-blur-2xl transition-all ${
                     dark
-                      ? "border-white/10 bg-white/5 hover:border-emerald-500/30"
-                      : "border-slate-200 bg-white shadow-sm hover:border-emerald-400"
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 hover:border-[#a9e0fc]/55"
+                      : "border-white/75 bg-white/55 shadow-sm hover:border-blue-400"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -654,11 +656,11 @@ export default function AdminPage() {
                   <div className="grid lg:grid-cols-3 gap-8">
                     {/* Add Project Form */}
                     <div
-                      className={`rounded-3xl border p-6 lg:p-7 shadow-xl h-fit backdrop-blur-xl
+                      className={`rounded-3xl border p-6 lg:p-7 shadow-xl h-fit backdrop-blur-2xl
                       ${
                         dark
-                          ? "border-white/10 bg-white/5"
-                          : "border-slate-200 bg-white shadow-slate-200/50"
+                          ? "border-[#9cddfd]/25 bg-[#081520]/45 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]"
+                          : "border-white/75 bg-white/55 shadow-slate-200/50"
                       }`}
                     >
                       <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -1005,8 +1007,10 @@ export default function AdminPage() {
               {/* TAB 2: Users & Logins */}
               {activeAdminTab === "users" && (
                 <div
-                  className={`rounded-3xl border overflow-hidden shadow-xl backdrop-blur-xl ${
-                    dark ? "border-white/10 bg-white/5" : "border-slate-200 bg-white shadow-slate-200/50"
+                  className={`rounded-3xl border overflow-hidden shadow-xl backdrop-blur-2xl ${
+                    dark
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]"
+                      : "border-white/75 bg-white/55 shadow-slate-200/50"
                   }`}
                 >
                   <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between">
@@ -1109,8 +1113,10 @@ export default function AdminPage() {
               {/* TAB 3: Visitor Activity Log */}
               {activeAdminTab === "visits" && (
                 <div
-                  className={`rounded-3xl border overflow-hidden shadow-xl backdrop-blur-xl ${
-                    dark ? "border-white/10 bg-white/5" : "border-slate-200 bg-white shadow-slate-200/50"
+                  className={`rounded-3xl border overflow-hidden shadow-xl backdrop-blur-2xl ${
+                    dark
+                      ? "border-[#9cddfd]/25 bg-[#081520]/45 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]"
+                      : "border-white/75 bg-white/55 shadow-slate-200/50"
                   }`}
                 >
                   <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between">
@@ -1202,11 +1208,11 @@ export default function AdminPage() {
                   <div className="grid lg:grid-cols-3 gap-8">
                     {/* Add Certification Form */}
                     <div
-                      className={`rounded-3xl border p-6 lg:p-7 shadow-xl h-fit backdrop-blur-xl
+                      className={`rounded-3xl border p-6 lg:p-7 shadow-xl h-fit backdrop-blur-2xl
                       ${
                         dark
-                          ? "border-white/10 bg-white/5"
-                          : "border-slate-200 bg-white shadow-slate-200/50"
+                          ? "border-[#9cddfd]/25 bg-[#081520]/45 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]"
+                          : "border-white/75 bg-white/55 shadow-slate-200/50"
                       }`}
                     >
                       <h2 className="text-lg font-bold mb-4 flex items-center gap-2">

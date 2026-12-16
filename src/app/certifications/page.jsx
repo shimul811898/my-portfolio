@@ -54,7 +54,6 @@ export default function CertificationsPage() {
     fetchCertifications();
   }, []);
 
-  // Compute dynamic stats based on MongoDB data
   const certCount = items.filter(
     (i) => (i.type || "").toLowerCase() === "certifications"
   ).length;
@@ -137,7 +136,6 @@ export default function CertificationsPage() {
         )}
 
         <main className="relative max-w-6xl mx-auto px-6 z-10 space-y-12">
-          {/* HEADER SECTION */}
           <section className="max-w-2xl">
             <div
               className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-full mb-4
@@ -167,12 +165,10 @@ export default function CertificationsPage() {
                 dark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              Verified professional credentials, academic distinction, and
-              competitive programming achievements loaded dynamically from MongoDB.
+              Verified professional credentials, academic distinction, and competitive programming achievements.
             </p>
           </section>
 
-          {/* DYNAMIC STATS CARDS */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mx-auto">
             {stats.map((stat) => (
               <div
@@ -199,7 +195,6 @@ export default function CertificationsPage() {
             ))}
           </div>
 
-          {/* FILTER TABS */}
           <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200/40 dark:border-[#9cddfd]/15 pb-5">
             {filters.map((filter) => (
               <button
@@ -221,7 +216,6 @@ export default function CertificationsPage() {
             ))}
           </div>
 
-          {/* SKELETON LOADER */}
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
               {[1, 2].map((n) => (
