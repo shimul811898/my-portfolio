@@ -168,10 +168,10 @@ export default function GitHubPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`p-6 rounded-3xl border backdrop-blur-2xl flex gap-4 transition-all duration-300 hover:shadow-lg
+                className={`p-6 rounded-3xl border flex gap-4 transition-all duration-300 hover:shadow-lg
                   ${dark 
-                    ? "bg-[#081520]/45 border-[#9cddfd]/25 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)] hover:border-[#a9e0fc]/55" 
-                    : "bg-white/55 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] hover:border-blue-400/60"}`}
+                    ? "bg-gradient-to-br from-[#081520]/80 via-[#050d14]/80 to-[#030609]/90 border-[#9cddfd]/20 hover:border-[#a9e0fc]/50" 
+                    : "bg-white border-slate-200/80 hover:border-slate-300"}`}
               >
                 <div className={`p-3 rounded-2xl ${stat.color} h-fit`}>
                   <stat.icon className="w-6 h-6" />
@@ -195,10 +195,10 @@ export default function GitHubPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className={`p-6 md:p-8 rounded-3xl border backdrop-blur-2xl mb-12
+            className={`p-6 md:p-8 rounded-3xl border mb-12
               ${dark 
-                ? "bg-[#081520]/45 border-[#9cddfd]/25 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]" 
-                : "bg-white/55 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"}`}
+                ? "bg-gradient-to-br from-[#081520]/80 via-[#050d14]/80 to-[#030609]/90 border-[#9cddfd]/20" 
+                : "bg-white border-slate-200/80"}`}
           >
             <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
               <GithubIcon className={`w-5 h-5 ${dark ? "text-[#9cddfd]" : "text-blue-600"}`} />
@@ -237,10 +237,10 @@ export default function GitHubPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className={`p-6 md:p-8 rounded-3xl border backdrop-blur-2xl flex flex-col justify-between
+              className={`p-6 md:p-8 rounded-3xl border flex flex-col justify-between
                 ${dark 
-                  ? "bg-[#081520]/45 border-[#9cddfd]/25 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]" 
-                  : "bg-white/55 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"}`}
+                  ? "bg-gradient-to-br from-[#081520]/80 via-[#050d14]/80 to-[#030609]/90 border-[#9cddfd]/20" 
+                  : "bg-white border-slate-200/80"}`}
             >
               <div>
                 <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
@@ -291,10 +291,10 @@ export default function GitHubPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className={`p-6 md:p-8 rounded-3xl border backdrop-blur-2xl flex flex-col justify-between
+              className={`p-6 md:p-8 rounded-3xl border flex flex-col justify-between
                 ${dark 
-                  ? "bg-[#081520]/45 border-[#9cddfd]/25 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)]" 
-                  : "bg-white/55 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"}`}
+                  ? "bg-gradient-to-br from-[#081520]/80 via-[#050d14]/80 to-[#030609]/90 border-[#9cddfd]/20" 
+                  : "bg-white border-slate-200/80"}`}
             >
               <div>
                 <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
@@ -366,10 +366,10 @@ export default function GitHubPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
-                    className={`p-6 rounded-3xl border backdrop-blur-2xl flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5
+                    className={`p-6 rounded-3xl border flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5
                       ${dark 
-                        ? "bg-[#081520]/45 border-[#9cddfd]/25 shadow-[inset_0_1px_0_rgba(169,224,252,0.16)] hover:border-[#a9e0fc]/55" 
-                        : "bg-white/55 border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] hover:border-blue-400/60 hover:shadow-md"}`}
+                        ? "bg-gradient-to-br from-[#081520]/80 via-[#050d14]/80 to-[#030609]/90 border-[#9cddfd]/20 hover:border-[#a9e0fc]/50" 
+                        : "bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-md"}`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">

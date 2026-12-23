@@ -136,45 +136,45 @@ export default function ProjectsPage() {
           </div>
 
           {loading ? (
-            <div className="grid md:grid-cols-2 gap-8">
-              {[1, 2, 3, 4].map((n) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div
                   key={n}
-                  className={`rounded-3xl border overflow-hidden flex flex-col h-96 animate-pulse ${
+                  className={`rounded-2xl border overflow-hidden flex flex-col h-72 animate-pulse ${
                     dark
                       ? "border-white/10 bg-white/5"
                       : "border-slate-200 bg-white"
                   }`}
                 >
                   <div
-                    className={`h-56 w-full ${
+                    className={`h-36 w-full ${
                       dark ? "bg-white/5" : "bg-slate-100"
                     }`}
                   />
-                  <div className="p-6 flex flex-col gap-3 flex-grow">
+                  <div className="p-4 flex flex-col gap-2.5 flex-grow">
                     <div
-                      className={`h-4 w-24 rounded ${
+                      className={`h-3.5 w-20 rounded ${
                         dark ? "bg-white/10" : "bg-slate-200"
                       }`}
                     />
                     <div
-                      className={`h-6 w-3/4 rounded ${
+                      className={`h-5 w-3/4 rounded ${
                         dark ? "bg-white/10" : "bg-slate-200"
                       }`}
                     />
                     <div
-                      className={`h-4 w-full rounded ${
+                      className={`h-3.5 w-full rounded ${
                         dark ? "bg-white/5" : "bg-slate-100"
                       }`}
                     />
-                    <div className="flex gap-2 mt-auto">
+                    <div className="flex gap-1.5 mt-auto">
                       <div
-                        className={`h-4 w-16 rounded ${
+                        className={`h-4 w-14 rounded ${
                           dark ? "bg-white/10" : "bg-slate-200"
                         }`}
                       />
                       <div
-                        className={`h-4 w-16 rounded ${
+                        className={`h-4 w-14 rounded ${
                           dark ? "bg-white/10" : "bg-slate-200"
                         }`}
                       />
@@ -184,31 +184,31 @@ export default function ProjectsPage() {
               ))}
             </div>
           ) : (
-            <motion.div layout className="grid md:grid-cols-2 gap-8">
+            <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout">
                 {filteredProjects.map((project, index) => (
                   <motion.div
                     layout
                     key={project._id || project.title}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.05,
+                      duration: 0.45,
+                      delay: index * 0.04,
                       type: "spring",
-                      stiffness: 100,
+                      stiffness: 110,
                     }}
-                    whileHover={{ y: -8 }}
-                    className={`group relative rounded-3xl border overflow-hidden flex flex-col h-full transition-all duration-500
+                    whileHover={{ y: -5 }}
+                    className={`group relative rounded-2xl border overflow-hidden flex flex-col h-full transition-all duration-500
                     ${
                       dark
-                        ? "border-[#9cddfd]/20 bg-gradient-to-br from-[#081520]/90 via-[#050d14]/90 to-[#030609]/95 backdrop-blur-xl hover:border-[#a9e0fc]/50 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
-                        : "border-slate-200 bg-white hover:border-blue-300 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-500/5"
+                        ? "border-[#9cddfd]/20 bg-gradient-to-br from-[#081520]/90 via-[#050d14]/90 to-[#030609]/95 backdrop-blur-xl hover:border-[#a9e0fc]/50 shadow-[0_14px_36px_rgba(0,0,0,0.4)]"
+                        : "border-slate-200 bg-white hover:border-blue-300 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:shadow-blue-500/5"
                     }`}
                   >
                     <div
-                      className={`relative h-56 w-full overflow-hidden flex items-center justify-center border-b text-6xl select-none transition-colors duration-500
+                      className={`relative h-36 sm:h-40 w-full overflow-hidden flex items-center justify-center border-b text-4xl select-none transition-colors duration-500
                       ${dark ? "border-white/5 bg-white/5" : "border-slate-100 bg-slate-50"}`}
                     >
                       <div
@@ -237,20 +237,20 @@ export default function ProjectsPage() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`absolute top-4 right-4 p-2.5 rounded-full border opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300 z-20
+                          className={`absolute top-3 right-3 p-2 rounded-full border opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300 z-20
                           ${
                             dark
                               ? "bg-[#06131f]/90 text-[#a9e0fc] border-[#9cddfd]/30 hover:bg-[#9cddfd] hover:text-slate-950"
                               : "bg-white/90 text-blue-600 border-slate-200"
                           }`}
                         >
-                          <ArrowUpRight className="w-4 h-4" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
                     </div>
 
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="flex items-center justify-between mb-3">
+                    <div className="p-4 flex flex-col flex-grow">
+                      <div className="flex items-center justify-between mb-1.5">
                         <span
                           className={`text-[10px] tracking-widest font-mono font-bold uppercase
                           ${dark ? "text-[#9cddfd]" : "text-blue-600"}`}
@@ -259,24 +259,24 @@ export default function ProjectsPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-bold mb-2 tracking-tight group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc] transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold mb-1.5 tracking-tight group-hover:text-blue-600 dark:group-hover:text-[#a9e0fc] transition-colors">
                         {project.title}
                       </h3>
 
                       <p
-                        className={`text-sm leading-relaxed mb-6 flex-grow ${
+                        className={`text-xs leading-relaxed mb-3.5 flex-grow line-clamp-3 ${
                           dark ? "text-slate-400" : "text-slate-600"
                         }`}
                       >
                         {project.description}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5 mb-6">
+                      <div className="flex flex-wrap gap-1 mb-3.5">
                         {project.tags &&
                           project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className={`text-[10px] font-mono px-2.5 py-1 rounded-md font-medium border
+                              className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-medium border
                               ${
                                 dark
                                   ? "bg-[#9cddfd]/5 text-slate-300 border-[#9cddfd]/15"
@@ -289,7 +289,7 @@ export default function ProjectsPage() {
                       </div>
 
                       <div
-                        className={`flex items-center gap-4 pt-4 border-t ${
+                        className={`flex flex-wrap items-center gap-3 pt-3 border-t ${
                           dark ? "border-[#9cddfd]/10" : "border-slate-100"
                         }`}
                       >
@@ -298,14 +298,14 @@ export default function ProjectsPage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
+                            className={`flex items-center gap-1 text-[11px] font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
                                 ? "text-slate-200 hover:text-[#a9e0fc]"
                                 : "text-slate-800 hover:text-blue-600"
                             }`}
                           >
-                            <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                            <ExternalLink className="w-3 h-3" /> Live Demo
                           </a>
                         )}
                         {project.githubUrlClint && (
@@ -313,16 +313,16 @@ export default function ProjectsPage() {
                             href={project.githubUrlClint}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
+                            className={`flex items-center gap-1 text-[11px] font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
                                 ? "text-slate-400 hover:text-[#a9e0fc]"
                                 : "text-slate-500 hover:text-slate-800"
                             }`}
                           >
-                            <GithubIcon className="w-3.5 h-3.5" />
+                            <GithubIcon className="w-3 h-3" />
                             <span className="text-[10px]">
-                              Source Code (Client Side)
+                              Client
                             </span>
                           </a>
                         )}
@@ -331,16 +331,16 @@ export default function ProjectsPage() {
                             href={project.githubUrlServer}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase transition-colors
+                            className={`flex items-center gap-1 text-[11px] font-semibold tracking-wide uppercase transition-colors
                             ${
                               dark
                                 ? "text-slate-400 hover:text-[#a9e0fc]"
                                 : "text-slate-500 hover:text-slate-800"
                             }`}
                           >
-                            <GithubIcon className="w-3.5 h-3.5" />{" "}
+                            <GithubIcon className="w-3 h-3" />{" "}
                             <span className="text-[10px]">
-                              Source Code (Server Side)
+                              Server
                             </span>
                           </a>
                         )}
