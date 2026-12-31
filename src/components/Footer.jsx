@@ -3,8 +3,8 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Mail, Code2, SendHorizontal, Loader2 } from "lucide-react";
-import { FaGithub, FaLinkedinIn, FaInstagram, FaFacebookF } from "react-icons/fa";
+import { MapPin, Mail, SendHorizontal, Loader2 } from "lucide-react";
+import { FaGithub, FaLinkedinIn, FaInstagram, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import { useTheme } from "@/components/ThemeProvider";
 import toast from "@/lib/toast";
 
@@ -91,10 +91,10 @@ const Footer = () => {
       featured: false,
     },
     {
-      label: "GitHub:",
-      value: "github.com/shimul811898",
-      icon: Code2,
-      href: "https://github.com/shimul811898",
+      label: "WhatsApp:",
+      value: "+8801799802008",
+      icon: FaWhatsapp,
+      href: "https://wa.me/8801799802008",
       featured: false,
     },
   ];
