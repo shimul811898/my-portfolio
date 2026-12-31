@@ -24,12 +24,6 @@ const toolkitItems = [
 export default function Hero() {
   return (
     <main className="relative min-h-screen pt-28 pb-16 lg:pt-32 lg:pb-20 flex flex-col justify-center bg-transparent overflow-x-clip transition-colors duration-500">
-      {/* Subtle architectural grid background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(156,221,253,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(156,221,253,0.04)_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_65%,transparent_100%)]"
-      />
-
       {/* Soft ambient theme glow */}
       <div className="absolute top-[6%] right-[5%] w-[420px] h-[420px] rounded-full bg-sky-400/10 dark:bg-[#9cddfd]/10 blur-[120px] pointer-events-none" />
 
