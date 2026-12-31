@@ -40,8 +40,11 @@ const Footer = () => {
         body: JSON.stringify(formData),
       });
       const data = await res.json();
-      if (data.success) {
-        toast.success("Message Sent!", "Thanks for reaching out. I will reply soon.");
+      if (data.success && data.emailSent) {
+        toast.success(
+          "Delivered to Gmail!",
+          "Your message was sent directly to mahafuzur181163@gmail.com."
+        );
         setFormData({
           name: "",
           email: "",
@@ -50,6 +53,18 @@ const Footer = () => {
           subject: "",
           message: "",
         });
+      } else if (data.emailConfigured === false) {
+        const mailSubject = encodeURIComponent(
+          `[Portfolio Inquiry] ${formData.subject} — ${formData.name}`
+        );
+        const mailBody = encodeURIComponent(
+          `Name: ${formData.name}\nEmail: ${formData.email}\nLocation: ${formData.location || "N/A"}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`
+        );
+        toast.info(
+          "Opening Gmail Compose...",
+          "Message saved. Complete delivery in your mail app."
+        );
+        window.location.href = `mailto:mahafuzur181163@gmail.com?subject=${mailSubject}&body=${mailBody}`;
       } else {
         toast.error("Failed to Send", data.error || "Please check all fields.");
       }
