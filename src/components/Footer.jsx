@@ -1,125 +1,429 @@
 "use client";
-import { useSyncExternalStore } from "react";
+
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { MapPin, Mail, Code2, SendHorizontal, Loader2 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { useTheme } from "@/components/ThemeProvider";
+import toast from "@/lib/toast";
 
 const emptySubscribe = () => () => {};
 
 const Footer = () => {
-    const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-    const { theme } = useTheme();
-    const dark = mounted ? theme === "dark" : true;
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const { theme } = useTheme();
+  const dark = mounted ? theme === "dark" : true;
 
-    return (
-        <footer className={`mx-auto relative overflow-hidden rounded-t-[32px] sm:rounded-t-[40px] md:rounded-t-[48px] border-t transition-colors duration-500
-            ${dark
-                ? "border-[#9cddfd]/20 bg-gradient-to-b from-[#081622] via-[#050d14] to-[#020407] text-slate-300"
-                : "border-slate-200/60 bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800"
-            }`}>
-            <div className={`absolute top-0 left-1/3 w-[350px] h-[350px] blur-[120px] rounded-full pointer-events-none ${dark ? "bg-[#9cddfd]/15" : "bg-cyan-300/20"}`} />
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    location: "",
+    budget: "",
+    subject: "",
+    message: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
 
-            <div className="relative px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
-                    {/* Brand Info */}
-                    <div className="space-y-4 sm:space-y-5">
-                        <Link href="/" className="inline-block group" aria-label="MRS Home">
-                            <Image
-                                src="/assest/fabicon.png"
-                                alt="MRS Logo"
-                                width={64}
-                                height={64}
-                                className="h-14 sm:h-16 w-auto object-contain brightness-0 dark:brightness-100 group-hover:scale-105 transition-transform duration-300"
-                            />
-                        </Link>
-                        <p className="text-sm leading-relaxed max-w-sm">MERN Stack Developer building scalable web applications.</p>
-                    </div>
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-                    {/* Quick Links */}
-                    <div>
-                        <h3 className={`font-bold mb-4 sm:mb-6 ${dark ? "text-white" : "text-slate-900"}`}>Quick Links</h3>
-                        <ul className="space-y-2.5 sm:space-y-3 text-sm">
-                            {["Home", "About", "Projects", "Contact"].map((item) => (
-                                <li key={item}>
-                                    <Link
-                                        href={item === "Home" ? "/" : `/#${item.toLowerCase()}`}
-                                        className={`transition-colors inline-block ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}
-                                    >
-                                        {item}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Message Sent!", "Thanks for reaching out. I will reply soon.");
+        setFormData({
+          name: "",
+          email: "",
+          location: "",
+          budget: "",
+          subject: "",
+          message: "",
+        });
+      } else {
+        toast.error("Failed to Send", data.error || "Please check all fields.");
+      }
+    } catch {
+      toast.error("Network Error", "Could not submit the form right now.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-                    {/* Services */}
-                    <div>
-                        <h3 className={`font-bold mb-4 sm:mb-6 ${dark ? "text-white" : "text-slate-900"}`}>Services</h3>
-                        <ul className="space-y-2.5 sm:space-y-3 text-sm">
-                            {["Frontend", "Next.js", "UI/UX", "API Dev"].map((s) => (
-                                <li key={s} className={`transition-colors cursor-default ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}>
-                                    {s}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+  const contactItems = [
+    {
+      label: "Address:",
+      value: "Gazipur, Dhaka, Bangladesh",
+      icon: MapPin,
+      href: null,
+      featured: true,
+    },
+    {
+      label: "My Email:",
+      value: "mahafuzur181163@gmail.com",
+      icon: Mail,
+      href: "mailto:mahafuzur181163@gmail.com",
+      featured: false,
+    },
+    {
+      label: "GitHub:",
+      value: "github.com/shimul811898",
+      icon: Code2,
+      href: "https://github.com/shimul811898",
+      featured: false,
+    },
+  ];
 
-                    {/* Contact */}
-                    <div className="space-y-4 text-sm">
-                        <h3 className={`font-bold ${dark ? "text-white" : "text-slate-900"}`}>Contact</h3>
-                        <p className={dark ? "text-slate-400" : "text-slate-600"}>Gazipur, Dhaka, Bangladesh</p>
-                        <p className="break-all">
-                            <a href="mailto:mahafuzur181163@gmail.com" className={`transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-blue-600"}`}>
-                                mahafuzur181163@gmail.com
-                            </a>
+  const socialLinks = [
+    {
+      icon: <FaFacebookF className="w-3.5 h-3.5" />,
+      href: "https://www.facebook.com/shimul.islam.02",
+      label: "Facebook",
+      primary: true,
+    },
+    {
+      icon: <FaInstagram className="w-3.5 h-3.5" />,
+      href: "https://www.instagram.com/shimul._02?igsh=MTIwcTNvNXA2dzZiZA==",
+      label: "Instagram",
+      primary: false,
+    },
+    {
+      icon: <FaLinkedinIn className="w-3.5 h-3.5" />,
+      href: "https://www.linkedin.com/in/md-mahafuzur-rahman-shimul-493665406",
+      label: "LinkedIn",
+      primary: false,
+    },
+    {
+      icon: <FaGithub className="w-3.5 h-3.5" />,
+      href: "https://github.com/shimul811898",
+      label: "GitHub",
+      primary: false,
+    },
+  ];
+
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/#about" },
+    { label: "Expertise", href: "/#expertise" },
+    { label: "Education", href: "/#education" },
+    { label: "Projects", href: "/#project" },
+    { label: "GitHub", href: "/#github" },
+    { label: "Contact", href: "/#contact" },
+  ];
+
+  const inputBaseClass = `w-full bg-transparent border-b py-2.5 text-sm outline-none transition-colors duration-300 ${
+    dark
+      ? "border-slate-700/80 text-white placeholder:text-slate-400 focus:border-[#a9e0fc]"
+      : "border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
+  }`;
+
+  return (
+    <footer id="contact" className="relative mt-16 sm:mt-24">
+      {/* Overlapping Floating Contact Card */}
+      <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 -mb-20 sm:-mb-24">
+        <div
+          className={`rounded-2xl sm:rounded-3xl p-7 sm:p-10 lg:p-14 border transition-colors duration-500 ${
+            dark
+              ? "bg-[#081520] border-[#9cddfd]/20 shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+              : "bg-white border-slate-200/70 shadow-[0_24px_65px_-15px_rgba(15,23,42,0.12)]"
+          }`}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Column: Info + Contact Cards + Social Row */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <h2
+                  className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
+                    dark ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  Let&apos;s discuss your Project
+                </h2>
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed mt-3 max-w-sm ${
+                    dark ? "text-slate-400" : "text-slate-500"
+                  }`}
+                >
+                  I&apos;m available for freelance projects, full-stack web apps,
+                  and creative collaborations.
+                </p>
+              </div>
+
+              {/* 3 Stacked Contact Items */}
+              <div className="space-y-3 pt-1">
+                {contactItems.map((item) => {
+                  const Icon = item.icon;
+                  const content = (
+                    <div
+                      className={`flex items-center gap-4 p-4 rounded-xl transition-all duration-300 ${
+                        item.featured
+                          ? dark
+                            ? "bg-[#0c2030] border border-[#9cddfd]/25 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.5)]"
+                            : "bg-white shadow-[0_14px_36px_-8px_rgba(15,23,42,0.1)] border border-slate-100"
+                          : dark
+                          ? "hover:bg-white/[0.03] border border-transparent"
+                          : "hover:bg-slate-50/80 border border-transparent"
+                      }`}
+                    >
+                      <div
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                          item.featured
+                            ? dark
+                              ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 shadow-sm"
+                              : "bg-blue-600 text-white shadow-sm"
+                            : dark
+                            ? "bg-[#9cddfd]/10 text-[#a9e0fc]"
+                            : "bg-blue-50 text-blue-600"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p
+                          className={`text-[11px] font-medium ${
+                            dark ? "text-slate-400" : "text-slate-500"
+                          }`}
+                        >
+                          {item.label}
                         </p>
-                        <div>
-                            <h4 className={`text-base font-bold mb-3 ${dark ? "text-white" : "text-slate-900"}`}>Social Link</h4>
-                            <div className="flex flex-wrap gap-3 pt-1">
-                                {[
-                                    { icon: <FaGithub />, href: "https://github.com/shimul811898", label: "GitHub" },
-                                    { icon: <FaLinkedinIn />, href: "https://linkedin.com", label: "LinkedIn" },
-                                    { icon: <FaInstagram />, href: "https://instagram.com", label: "Instagram" },
-                                    { icon: <FaFacebookF />, href: "https://www.facebook.com/shimul.islam.02", label: "Facebook" },
-                                ].map((social, i) => (
-                                    <a
-                                        key={i}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={social.label}
-                                        className={`w-10 h-10 flex items-center justify-center rounded-xl border hover:-translate-y-1 transition-all duration-300 shadow-sm
-                                            ${dark
-                                                ? "border-[#9cddfd]/25 bg-[#081520]/80 text-slate-300 hover:bg-gradient-to-r hover:from-[#a9e0fc] hover:to-[#8fd9fc] hover:text-slate-950 hover:border-transparent"
-                                                : "border-slate-200 bg-white text-slate-600 hover:bg-gradient-to-r hover:from-blue-600 hover:to-sky-500 hover:text-white hover:border-transparent"
-                                            }`}
-                                    >
-                                        {social.icon}
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
+                        <p
+                          className={`text-xs sm:text-sm font-bold truncate mt-0.5 ${
+                            dark ? "text-white" : "text-slate-900"
+                          }`}
+                        >
+                          {item.value}
+                        </p>
+                      </div>
                     </div>
-                </div>
+                  );
+
+                  if (!item.href) {
+                    return <div key={item.label}>{content}</div>;
+                  }
+
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={
+                        item.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="block"
+                    >
+                      {content}
+                    </a>
+                  );
+                })}
+              </div>
+
+              {/* Social Icons Row */}
+              <div className="flex items-center gap-2.5 pt-2">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className={`w-9 h-9 rounded-md flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 ${
+                      social.primary
+                        ? dark
+                          ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 shadow-md shadow-[#9cddfd]/20"
+                          : "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                        : dark
+                        ? "text-[#a9e0fc] hover:bg-[#9cddfd]/15"
+                        : "text-blue-600 hover:bg-blue-50"
+                    }`}
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </div>
 
-            <div className="px-6 sm:px-10 lg:px-16 pb-8">
-                <div className={`pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs ${dark ? "border-[#9cddfd]/15 text-slate-400" : "border-slate-200 text-slate-400"}`}>
-                    <p className="text-center sm:text-left">© 2026 Shimul.dev — All rights reserved.</p>
+            {/* Right Column: Minimal Underline Form */}
+            <div className="lg:col-span-7">
+              <p
+                className={`text-xs sm:text-sm leading-relaxed mb-6 ${
+                  dark ? "text-slate-400" : "text-slate-500"
+                }`}
+              >
+                Share your project details, timeline, or ideas below and I&apos;ll
+                get back to you as soon as possible.
+              </p>
 
-                    <div className="flex items-center gap-6 flex-wrap justify-center sm:justify-end w-full sm:w-auto">
-                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-slate-600"}`}>
-                            Privacy Policy
-                        </Link>
-                        <Link href="/#about" className={`cursor-pointer transition-colors ${dark ? "hover:text-[#a9e0fc]" : "hover:text-slate-600"}`}>
-                            Terms
-                        </Link>
-                    </div>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Name*"
+                    className={inputBaseClass}
+                  />
                 </div>
+
+                <div>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Email*"
+                    className={inputBaseClass}
+                  />
+                </div>
+
+                <div>
+                  <input
+                    type="text"
+                    name="location"
+                    value={formData.location}
+                    onChange={handleChange}
+                    placeholder="Location"
+                    className={inputBaseClass}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <input
+                    type="text"
+                    name="budget"
+                    required
+                    value={formData.budget}
+                    onChange={handleChange}
+                    placeholder="Budget*"
+                    className={inputBaseClass}
+                  />
+                  <input
+                    type="text"
+                    name="subject"
+                    required
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="Subject*"
+                    className={inputBaseClass}
+                  />
+                </div>
+
+                <div>
+                  <textarea
+                    name="message"
+                    rows={2}
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Message*"
+                    className={`${inputBaseClass} resize-none`}
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 cursor-pointer ${
+                      dark
+                        ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] hover:from-[#bae6fd] hover:to-[#9cddfd] text-slate-950 shadow-md shadow-[#9cddfd]/20"
+                        : "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
+                    }`}
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit</span>
+                        <SendHorizontal className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
             </div>
-        </footer>
-    );
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Dark Slate Bar */}
+      <div
+        className={`relative z-10 pt-28 sm:pt-36 pb-10 sm:pb-12 border-t transition-colors duration-500 ${
+          dark
+            ? "bg-[#040a10] border-[#9cddfd]/15 text-slate-300"
+            : "bg-[#2B384C] border-slate-700/40 text-slate-200"
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-3 group" aria-label="MRS Home">
+            <div
+              className={`w-10 h-10 rounded-full flex items-center justify-center p-1.5 transition-transform duration-300 group-hover:scale-105 ${
+                dark
+                  ? "bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc]"
+                  : "bg-blue-600"
+              }`}
+            >
+              <Image
+                src="/assest/fabicon.png"
+                alt="MRS Logo"
+                width={32}
+                height={32}
+                className={`w-full h-full object-contain ${
+                  dark ? "brightness-0" : "brightness-0 invert"
+                }`}
+              />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-white">
+              Shimul
+            </span>
+          </Link>
+
+          {/* Horizontal Nav Links */}
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm"
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`transition-colors ${
+                  dark
+                    ? "text-slate-300 hover:text-[#a9e0fc]"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Copyright */}
+          <p className="text-xs text-slate-400 text-center md:text-right">
+            Copyright © 2026 Shimul.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;
