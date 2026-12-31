@@ -301,3 +301,11 @@ body {
 .custom-scrollbar::-webkit-scrollbar { width: 2px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: #101415; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #3b494c; }
+
+/* Hide native cursor on desktop devices when custom starburst cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}

@@ -47,6 +47,7 @@ const allowedHosts = Array.from(
     "127.0.0.1:*",
     "*.vercel.app",
     "shimulislam.vercel.app",
+    "*",
     ...envHosts,
   ])
 );
@@ -79,18 +80,29 @@ export const auth = betterAuth({
   },
   trustedOrigins: (request) => {
     const reqOrigin = request?.headers?.get("origin");
-    const reqHost =
-      request?.headers?.get("x-forwarded-host") || request?.headers?.get("host");
+    const rawHost =
+      request?.headers?.get("x-forwarded-host") || request?.headers?.get("host") || "";
+    const reqHost = rawHost.split(",")[0].trim();
+    const rawProto = request?.headers?.get("x-forwarded-proto") || "";
     const reqProto =
-      request?.headers?.get("x-forwarded-proto") ||
-      (reqHost?.startsWith("localhost") || reqHost?.startsWith("127.") ? "http" : "https");
+      rawProto.split(",")[0].trim() ||
+      (reqHost.startsWith("localhost") || reqHost.startsWith("127.") ? "http" : "https");
 
     const dynamicOrigins = [...staticTrustedOrigins];
     if (reqHost) {
       dynamicOrigins.push(`${reqProto}://${reqHost}`);
+      dynamicOrigins.push(`https://${reqHost}`);
+      if (reqHost.startsWith("localhost") || reqHost.startsWith("127.")) {
+        dynamicOrigins.push(`http://${reqHost}`);
+      }
     }
-    if (reqOrigin && reqHost && extractHost(reqOrigin) === reqHost) {
-      dynamicOrigins.push(reqOrigin);
+    if (reqOrigin && reqHost) {
+      const originHost = extractHost(reqOrigin);
+      const bareReqHost = reqHost.replace(/^www\./i, "");
+      const bareOriginHost = originHost?.replace(/^www\./i, "");
+      if (originHost === reqHost || (bareOriginHost && bareOriginHost === bareReqHost)) {
+        dynamicOrigins.push(reqOrigin);
+      }
     }
     return dynamicOrigins;
   },

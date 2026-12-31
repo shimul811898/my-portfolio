@@ -1,19 +1,67 @@
-import nodemailer from "nodemailer";
+import { headers } from "next/headers";
+import { ObjectId } from "mongodb";
+import { auth } from "@/lib/auth";
 import { db, isMongoConfigured } from "@/lib/mongodb";
 
-const DEFAULT_GMAIL = "mahafuzur181163@gmail.com";
+const ADMIN_EMAIL = "shimul181163@gmail.com";
 
-function escapeHtml(value = "") {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+async function verifyAdminSession() {
+  const currentHeaders = await headers();
+  const session = await auth.api.getSession({
+    headers: currentHeaders,
+  });
+
+  if (
+    !session ||
+    !session.user ||
+    (session.user.role !== "admin" && session.user.email !== ADMIN_EMAIL)
+  ) {
+    return null;
+  }
+  return session;
 }
 
 /**
- * Saves portfolio contact inquiries to MongoDB and delivers them directly to Gmail via SMTP.
+ * Fetches all contact messages for the Admin Dashboard (admin-only).
+ */
+export async function GET() {
+  try {
+    const session = await verifyAdminSession();
+    if (!session) {
+      return Response.json(
+        { success: false, error: "Access Denied: Admin authorization required." },
+        { status: 403 }
+      );
+    }
+
+    if (!isMongoConfigured) {
+      return Response.json({ success: true, messages: [] });
+    }
+
+    const docs = await db
+      .collection("contacts")
+      .find({})
+      .sort({ createdAt: -1 })
+      .toArray();
+
+    const messages = docs.map((doc) => ({
+      ...doc,
+      _id: doc._id.toString(),
+      isRead: Boolean(doc.isRead),
+    }));
+
+    return Response.json({ success: true, messages });
+  } catch (error) {
+    console.error("Failed to fetch contact messages:", error);
+    return Response.json(
+      { success: false, error: "Failed to load messages." },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * Saves footer inquiry messages directly into MongoDB for the Admin Dashboard.
  */
 export async function POST(request) {
   try {
@@ -39,112 +87,104 @@ export async function POST(request) {
       );
     }
 
-    let insertedId = null;
-    if (isMongoConfigured) {
-      const insertRes = await db.collection("contacts").insertOne({
-        name,
-        email,
-        location,
-        budget,
-        subject,
-        message,
-        emailSent: false,
-        createdAt: new Date(),
-      });
-      insertedId = insertRes.insertedId;
-    }
-
-    const gmailUser = (process.env.GMAIL_USER || process.env.EMAIL_USER || DEFAULT_GMAIL).trim();
-    const receiverEmail = (process.env.GMAIL_RECEIVER_EMAIL || DEFAULT_GMAIL).trim();
-    const gmailPass = (
-      process.env.GMAIL_APP_PASSWORD ||
-      process.env.EMAIL_PASS ||
-      process.env.SMTP_PASS ||
-      ""
-    ).replace(/\s+/g, "");
-
-    if (!gmailPass) {
+    if (!isMongoConfigured) {
       return Response.json(
-        {
-          success: false,
-          emailConfigured: false,
-          savedToDb: Boolean(insertedId),
-          error:
-            "Gmail delivery is not configured yet (GMAIL_APP_PASSWORD missing in .env).",
-        },
-        { status: 200 }
+        { success: false, error: "Database is not configured to store messages." },
+        { status: 503 }
       );
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: gmailUser,
-        pass: gmailPass,
-      },
+    const insertRes = await db.collection("contacts").insertOne({
+      name,
+      email,
+      location,
+      budget,
+      subject,
+      message,
+      isRead: false,
+      createdAt: new Date(),
     });
-
-    const safeName = escapeHtml(name);
-    const safeEmail = escapeHtml(email);
-    const safeLocation = escapeHtml(location);
-    const safeBudget = escapeHtml(budget);
-    const safeSubject = escapeHtml(subject);
-    const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
-
-    await transporter.sendMail({
-      from: `"${name.replace(/"/g, "")} (Portfolio)" <${gmailUser}>`,
-      to: receiverEmail,
-      replyTo: email,
-      subject: `[Portfolio Inquiry] ${subject} — ${name}`,
-      text: [
-        `New Portfolio Project Inquiry`,
-        `=============================`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Location: ${location}`,
-        `Budget: ${budget}`,
-        `Subject: ${subject}`,
-        ``,
-        `Message:`,
-        message,
-      ].join("\n"),
-      html: `
-        <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #0f172a;">
-          <h2 style="margin: 0 0 8px; color: #1d4ed8;">New Project Inquiry</h2>
-          <p style="margin: 0 0 20px; font-size: 13px; color: #64748b;">Sent from your portfolio contact form</p>
-          <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
-            <tr><td style="padding: 8px 0; color: #64748b; width: 110px;"><strong>Name:</strong></td><td style="padding: 8px 0;">${safeName}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Email:</strong></td><td style="padding: 8px 0;"><a href="mailto:${safeEmail}" style="color: #2563eb;">${safeEmail}</a></td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Location:</strong></td><td style="padding: 8px 0;">${safeLocation}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Budget:</strong></td><td style="padding: 8px 0;">${safeBudget}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Subject:</strong></td><td style="padding: 8px 0;">${safeSubject}</td></tr>
-          </table>
-          <div style="padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.6;">
-            <strong style="display: block; margin-bottom: 6px; color: #334155;">Message:</strong>
-            ${safeMessage}
-          </div>
-        </div>
-      `,
-    });
-
-    if (isMongoConfigured && insertedId) {
-      await db
-        .collection("contacts")
-        .updateOne({ _id: insertedId }, { $set: { emailSent: true, deliveredAt: new Date() } });
-    }
 
     return Response.json({
       success: true,
-      emailSent: true,
-      message: "Message delivered directly to Gmail!",
+      insertedId: insertRes.insertedId.toString(),
+      message: "Message sent to Admin Dashboard!",
     });
   } catch (error) {
-    console.error("Gmail delivery error:", error);
+    console.error("Failed to save contact message:", error);
     return Response.json(
-      {
-        success: false,
-        error: "Failed to deliver message to Gmail. Please verify Gmail SMTP configuration.",
-      },
+      { success: false, error: "Could not send message. Please try again." },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * Updates read/unread status of a message from the Admin Dashboard.
+ */
+export async function PATCH(request) {
+  try {
+    const session = await verifyAdminSession();
+    if (!session) {
+      return Response.json(
+        { success: false, error: "Access Denied: Admin authorization required." },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
+    const { id, isRead } = body;
+
+    if (!id || typeof isRead !== "boolean") {
+      return Response.json(
+        { success: false, error: "Message ID and read state are required." },
+        { status: 400 }
+      );
+    }
+
+    await db
+      .collection("contacts")
+      .updateOne({ _id: new ObjectId(id) }, { $set: { isRead } });
+
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("Failed to update contact message:", error);
+    return Response.json(
+      { success: false, error: "Failed to update message." },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * Deletes a message from the Admin Dashboard.
+ */
+export async function DELETE(request) {
+  try {
+    const session = await verifyAdminSession();
+    if (!session) {
+      return Response.json(
+        { success: false, error: "Access Denied: Admin authorization required." },
+        { status: 403 }
+      );
+    }
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+
+    if (!id) {
+      return Response.json(
+        { success: false, error: "Message ID is required." },
+        { status: 400 }
+      );
+    }
+
+    await db.collection("contacts").deleteOne({ _id: new ObjectId(id) });
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("Failed to delete contact message:", error);
+    return Response.json(
+      { success: false, error: "Failed to delete message." },
       { status: 500 }
     );
   }

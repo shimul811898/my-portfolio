@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import VisitorTracker from "@/components/VisitorTracker";
 import HeroToastProvider from "@/components/HeroToastProvider";
 import WaterBackdrop from "@/components/WaterBackdrop";
+import CustomCursor from "@/components/CustomCursor";
 
 export const metadata = {
   title: "Shimul - CST Student | Full-Stack Developer Portfolio",
@@ -55,6 +56,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full bg-[#050d14] text-white font-sans antialiased transition-colors duration-300">
         <ThemeProvider>
           <WaterBackdrop />
+          <CustomCursor />
           <VisitorTracker />
           <HeroToastProvider />
           {children}

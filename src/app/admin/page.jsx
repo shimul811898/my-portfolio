@@ -30,10 +30,20 @@ import {
   Clock,
   Globe,
   Award,
+  Mail,
+  MapPin,
+  CheckCheck,
 } from "lucide-react";
 import Link from "next/link";
 
 const ADMIN_EMAIL = "shimul181163@gmail.com";
+
+function normalizeExternalUrl(value) {
+  const trimmed = value?.trim();
+  if (!trimmed) return "";
+  if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
 
 export default function AdminPage() {
   const { theme } = useTheme();
@@ -61,6 +71,10 @@ export default function AdminPage() {
   // Certifications state
   const [certifications, setCertifications] = useState([]);
   const [loadingCerts, setLoadingCerts] = useState(true);
+
+  // Contact messages state
+  const [messages, setMessages] = useState([]);
+  const [loadingMessages, setLoadingMessages] = useState(true);
   const [certFormData, setCertFormData] = useState({
     title: "",
     categoryTag: "FULL STACK DEV",
@@ -216,7 +230,7 @@ export default function AdminPage() {
         issuedBy: certFormData.issuedBy,
         date: certFormData.date,
         credentialId: certFormData.credentialId,
-        credentialUrl: certFormData.credentialUrl,
+        credentialUrl: normalizeExternalUrl(certFormData.credentialUrl),
         image: certFormData.image || "/assest/ph-certificate.png",
         description: certFormData.description,
         skills: skillsArray,
@@ -278,12 +292,72 @@ export default function AdminPage() {
     }
   };
 
+  const fetchMessages = async () => {
+    setLoadingMessages(true);
+    try {
+      const res = await fetch("/api/contact", { cache: "no-store" });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.messages)) {
+        setMessages(data.messages);
+      }
+    } catch (err) {
+      console.error("Failed to load contact messages:", err);
+    } finally {
+      setLoadingMessages(false);
+    }
+  };
+
+  const handleToggleMessageRead = async (id, currentRead) => {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, isRead: !currentRead }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMessages((prev) =>
+          prev.map((m) => (m._id === id ? { ...m, isRead: !currentRead } : m))
+        );
+      } else {
+        toast.error("Update Failed", data.error || "Could not update message.");
+      }
+    } catch (err) {
+      toast.error("Error", err.message);
+    }
+  };
+
+  const handleDeleteMessage = async (id) => {
+    if (!confirm("Delete this message permanently?")) return;
+    try {
+      const res = await fetch(`/api/contact?id=${id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMessages((prev) => prev.filter((m) => m._id !== id));
+        toast.success("Message Deleted", "Removed from inbox.");
+      } else {
+        toast.error("Delete Failed", data.error || "Could not delete message.");
+      }
+    } catch (err) {
+      toast.error("Error", err.message);
+    }
+  };
+
   useEffect(() => {
-    if (isAdmin) {
+    if (!isAdmin) return;
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
       fetchProjects();
       fetchAnalytics();
       fetchCertifications();
-    }
+      fetchMessages();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isAdmin]);
 
   const handleInputChange = (e) => {
@@ -305,9 +379,9 @@ export default function AdminPage() {
         description: formData.description,
         category: formData.category,
         tags: tagsArray,
-        liveUrl: formData.liveUrl,
-        githubUrlClint: formData.githubUrlClint,
-        githubUrlServer: formData.githubUrlServer,
+        liveUrl: normalizeExternalUrl(formData.liveUrl),
+        githubUrlClint: normalizeExternalUrl(formData.githubUrlClint),
+        githubUrlServer: normalizeExternalUrl(formData.githubUrlServer),
         image: formData.image || "/assest/Medicare.png",
         isEmbedImage: true,
       };
@@ -441,6 +515,8 @@ export default function AdminPage() {
                     onClick={() => {
                       fetchAnalytics();
                       fetchProjects();
+                      fetchCertifications();
+                      fetchMessages();
                     }}
                     title="Refresh Data"
                     className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
@@ -633,6 +709,28 @@ export default function AdminPage() {
                 >
                   <Activity className="w-4 h-4" /> Visitor Activity Log
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveAdminTab("messages")}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer
+                  ${
+                    activeAdminTab === "messages"
+                      ? dark
+                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40"
+                        : "bg-blue-600 text-white shadow"
+                      : dark
+                      ? "text-slate-400 hover:text-[#a9e0fc] hover:bg-[#9cddfd]/10"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  }`}
+                >
+                  <Mail className="w-4 h-4" /> Messages ({messages.length})
+                  {messages.filter((m) => !m.isRead).length > 0 && (
+                    <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500 text-slate-950 font-black">
+                      {messages.filter((m) => !m.isRead).length}
+                    </span>
+                  )}
+                </button>
               </div>
 
               {/* TAB 1: Projects Management */}
@@ -751,11 +849,11 @@ export default function AdminPage() {
                             Live Demo URL
                           </label>
                           <input
-                            type="url"
+                            type="text"
                             name="liveUrl"
                             value={formData.liveUrl}
                             onChange={handleInputChange}
-                            placeholder="https://..."
+                            placeholder="https://... or yourdomain.com"
                             className={`w-full px-3.5 py-2 rounded-xl text-xs border outline-none
                             ${
                               dark
@@ -770,7 +868,7 @@ export default function AdminPage() {
                             GitHub Client URL
                           </label>
                           <input
-                            type="url"
+                            type="text"
                             name="githubUrlClint"
                             value={formData.githubUrlClint}
                             onChange={handleInputChange}
@@ -789,7 +887,7 @@ export default function AdminPage() {
                             GitHub Server URL
                           </label>
                           <input
-                            type="url"
+                            type="text"
                             name="githubUrlServer"
                             value={formData.githubUrlServer}
                             onChange={handleInputChange}
@@ -975,7 +1073,7 @@ export default function AdminPage() {
 
                                 {proj.liveUrl && (
                                   <a
-                                    href={proj.liveUrl}
+                                    href={normalizeExternalUrl(proj.liveUrl)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="p-2 rounded-xl border border-slate-200 dark:border-white/10 hover:text-purple-400 transition-colors"
@@ -1341,7 +1439,7 @@ export default function AdminPage() {
                             Verification / Credential URL
                           </label>
                           <input
-                            type="url"
+                            type="text"
                             name="credentialUrl"
                             value={certFormData.credentialUrl}
                             onChange={handleCertInputChange}
@@ -1527,6 +1625,147 @@ export default function AdminPage() {
                     </div>
                   </div>
                 </>
+              )}
+
+              {/* TAB 5: Client Messages Inbox */}
+              {activeAdminTab === "messages" && (
+                <div
+                  className={`rounded-3xl border overflow-hidden shadow-xl backdrop-blur-xl ${
+                    dark
+                      ? "border-white/10 bg-white/5"
+                      : "border-slate-200 bg-white shadow-slate-200/50"
+                  }`}
+                >
+                  <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="text-lg font-bold flex items-center gap-2">
+                        <Mail className="w-5 h-5 text-[#a9e0fc]" /> Client Project Messages
+                      </h2>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        Messages submitted from the footer &quot;Let&apos;s discuss your Project&quot; form.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Unread: {messages.filter((m) => !m.isRead).length}
+                      </span>
+                      <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                        Total: {messages.length}
+                      </span>
+                    </div>
+                  </div>
+
+                  {loadingMessages ? (
+                    <div className="flex items-center justify-center py-20">
+                      <Loader2 className="w-8 h-8 animate-spin text-[#9cddfd]" />
+                    </div>
+                  ) : messages.length === 0 ? (
+                    <div className="p-12 text-center text-slate-400 text-sm">
+                      No messages received yet. When visitors submit the footer contact form, they will appear here.
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-slate-200/40 dark:divide-white/5">
+                      {messages.map((msg) => (
+                        <div
+                          key={msg._id}
+                          className={`p-6 transition-colors ${
+                            !msg.isRead
+                              ? dark
+                                ? "bg-[#9cddfd]/[0.04]"
+                                : "bg-blue-50/40"
+                              : ""
+                          }`}
+                        >
+                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div className="space-y-2 flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="text-base font-bold">
+                                  {msg.subject || "No Subject"}
+                                </h3>
+                                {!msg.isRead && (
+                                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    New
+                                  </span>
+                                )}
+                                {msg.budget && (
+                                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                                    Budget: {msg.budget}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+                                <span
+                                  className={`font-semibold ${
+                                    dark ? "text-slate-200" : "text-slate-800"
+                                  }`}
+                                >
+                                  {msg.name}
+                                </span>
+                                <a
+                                  href={`mailto:${msg.email}`}
+                                  className="text-blue-500 dark:text-[#a9e0fc] hover:underline font-mono"
+                                >
+                                  {msg.email}
+                                </a>
+                                {msg.location && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <MapPin className="w-3 h-3" /> {msg.location}
+                                  </span>
+                                )}
+                                <span className="inline-flex items-center gap-1 font-mono">
+                                  <Clock className="w-3 h-3" />
+                                  {msg.createdAt
+                                    ? new Date(msg.createdAt).toLocaleString()
+                                    : "Just now"}
+                                </span>
+                              </div>
+
+                              <p
+                                className={`text-sm leading-relaxed whitespace-pre-wrap pt-1 ${
+                                  dark ? "text-slate-300" : "text-slate-700"
+                                }`}
+                              >
+                                {msg.message}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleToggleMessageRead(msg._id, msg.isRead)
+                                }
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                                  msg.isRead
+                                    ? dark
+                                      ? "border-white/10 text-slate-400 hover:bg-white/5"
+                                      : "border-slate-200 text-slate-600 hover:bg-slate-100"
+                                    : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25"
+                                }`}
+                                title={
+                                  msg.isRead ? "Mark as unread" : "Mark as read"
+                                }
+                              >
+                                <CheckCheck className="w-3.5 h-3.5" />
+                                <span>{msg.isRead ? "Read" : "Mark Read"}</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteMessage(msg._id)}
+                                className="p-2 rounded-xl border border-red-500/20 text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
+                                title="Delete message"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
             </>
           )}

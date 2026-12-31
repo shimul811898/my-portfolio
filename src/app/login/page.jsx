@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 import { authClient, useSession } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import ThemeToggle from "@/components/ThemeToggle";
 import toast from "@/lib/toast";
@@ -21,6 +20,8 @@ import {
   EyeOff,
 } from "lucide-react";
 import Link from "next/link";
+
+const ADMIN_EMAIL = "shimul181163@gmail.com";
 
 const GoogleIcon = (props) => (
   <svg viewBox="0 0 24 24" {...props}>
@@ -46,10 +47,8 @@ const GoogleIcon = (props) => (
 export default function LoginPage() {
   const { theme } = useTheme();
   const dark = theme === "dark";
-  const router = useRouter();
-  const { data: session, isPending: sessionPending } = useSession();
+  const { data: session } = useSession();
 
-  const [activeTab, setActiveTab] = useState("client"); // "client" | "admin"
   const [isSignUp, setIsSignUp] = useState(false);
 
   const [name, setName] = useState("");
@@ -67,7 +66,7 @@ export default function LoginPage() {
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: activeTab === "admin" ? "/admin" : "/",
+        callbackURL: "/",
       });
     } catch (err) {
       const errMsg = err?.message || "Google sign in failed";
@@ -84,7 +83,7 @@ export default function LoginPage() {
     setMessage("");
 
     try {
-      if (activeTab === "client" && isSignUp) {
+      if (isSignUp) {
         const { error: signUpError } = await authClient.signUp.email({
           email,
           password,
@@ -100,13 +99,15 @@ export default function LoginPage() {
           const successMsg = "Account created successfully! Redirecting...";
           setMessage(successMsg);
           toast.success("Account Created!", "Welcome to Shimul's Portfolio");
-          setTimeout(() => router.push("/"), 1500);
+          setTimeout(() => {
+            window.location.assign("/");
+          }, 900);
         }
       } else {
-        const { error: signInError } = await authClient.signIn.email({
+        const { data: signInData, error: signInError } = await authClient.signIn.email({
           email,
           password,
-          callbackURL: activeTab === "admin" ? "/admin" : "/",
+          callbackURL: "/",
         });
 
         if (signInError) {
@@ -114,12 +115,22 @@ export default function LoginPage() {
           setError(errMsg);
           toast.error("Sign in failed", errMsg);
         } else {
-          const successMsg = activeTab === "admin" ? "Admin Access Granted! Redirecting to Dashboard..." : "Logged in successfully! Redirecting...";
+          const isAdminUser =
+            signInData?.user?.role === "admin" ||
+            signInData?.user?.email?.toLowerCase() === ADMIN_EMAIL ||
+            email.trim().toLowerCase() === ADMIN_EMAIL;
+          const targetPath = isAdminUser ? "/admin" : "/";
+          const successMsg = isAdminUser
+            ? "Admin Access Granted! Redirecting to Dashboard..."
+            : "Logged in successfully! Redirecting...";
           setMessage(successMsg);
-          toast.success(activeTab === "admin" ? "Admin Authenticated" : "Welcome back!", successMsg);
+          toast.success(
+            isAdminUser ? "Admin Authenticated" : "Welcome back!",
+            successMsg
+          );
           setTimeout(() => {
-            router.push(activeTab === "admin" ? "/admin" : "/");
-          }, 1000);
+            window.location.assign(targetPath);
+          }, 700);
         }
       }
     } catch (err) {
@@ -192,7 +203,7 @@ export default function LoginPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                {session.user?.role === "admin" && (
+                {(session.user?.role === "admin" || session.user?.email === ADMIN_EMAIL) && (
                   <Link
                     href="/admin"
                     className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#a9e0fc] to-[#8fd9fc] text-slate-950 hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
@@ -231,69 +242,18 @@ export default function LoginPage() {
                   : "border-slate-200 bg-white shadow-slate-200/50"
               }`}
             >
-              {/* Header Switcher */}
-              <div className="flex p-1 rounded-2xl bg-slate-200/40 dark:bg-slate-900/60 mb-6 border border-slate-200 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("client");
-                    setError("");
-                    setMessage("");
-                  }}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300
-                  ${
-                    activeTab === "client"
-                      ? dark
-                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-sm"
-                        : "bg-white text-blue-600 shadow-sm"
-                      : dark
-                      ? "text-slate-400 hover:text-[#a9e0fc]"
-                      : "text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  <User className="w-4 h-4" /> Client Login
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("admin");
-                    setIsSignUp(false);
-                    setError("");
-                    setMessage("");
-                  }}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300
-                  ${
-                    activeTab === "admin"
-                      ? dark
-                        ? "bg-[#9cddfd]/20 text-[#a9e0fc] border border-[#9cddfd]/40 shadow-sm"
-                        : "bg-white text-blue-600 shadow-sm"
-                      : dark
-                      ? "text-slate-400 hover:text-[#a9e0fc]"
-                      : "text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  <ShieldCheck className="w-4 h-4" /> Admin Login
-                </button>
-              </div>
-
               <div className="text-center mb-6">
                 <h1 className="text-2xl font-black tracking-tight">
-                  {activeTab === "admin"
-                    ? "Admin Portal"
-                    : isSignUp
-                    ? "Create Account"
-                    : "Client Sign In"}
+                  {isSignUp ? "Create Account" : "Sign In"}
                 </h1>
                 <p
                   className={`text-xs mt-1.5 ${
                     dark ? "text-slate-400" : "text-slate-500"
                   }`}
                 >
-                  {activeTab === "admin"
-                    ? "Authorized administrator access to portfolio controls"
-                    : isSignUp
-                    ? "Sign up to access client features and interact"
-                    : "Sign in with Google or your client credentials"}
+                  {isSignUp
+                    ? "Sign up to create your account"
+                    : "Sign in with Google or your email & password"}
                 </p>
               </div>
 
@@ -324,11 +284,7 @@ export default function LoginPage() {
                 }`}
               >
                 <GoogleIcon className="w-5 h-5" />
-                <span>
-                  {activeTab === "admin"
-                    ? "Sign in with Admin Google"
-                    : "Continue with Google"}
-                </span>
+                <span>Continue with Google</span>
               </button>
 
               <div className="relative flex items-center justify-center mb-6">
@@ -350,7 +306,7 @@ export default function LoginPage() {
 
               {/* Email / Password Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
-                {activeTab === "client" && isSignUp && (
+                {isSignUp && (
                   <div>
                     <label
                       className={`block text-xs font-semibold mb-1.5 ${
@@ -393,11 +349,7 @@ export default function LoginPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder={
-                        activeTab === "admin"
-                          ? "admin@portfolio.com"
-                          : "client@example.com"
-                      }
+                      placeholder="you@example.com"
                       className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm border outline-none transition-all
                       ${
                         dark
@@ -466,11 +418,7 @@ export default function LoginPage() {
                   ) : (
                     <>
                       <span>
-                        {activeTab === "admin"
-                          ? "Access Admin Portal"
-                          : isSignUp
-                          ? "Create Client Account"
-                          : "Sign In as Client"}
+                        {isSignUp ? "Create Account" : "Sign In"}
                       </span>
                       <ArrowRight className="w-4 h-4" />
                     </>
@@ -478,24 +426,22 @@ export default function LoginPage() {
                 </button>
               </form>
 
-              {activeTab === "client" && (
-                <div className="text-center mt-6">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsSignUp(!isSignUp);
-                      setError("");
-                      setMessage("");
-                    }}
-                    className={`text-xs font-medium hover:underline transition-colors
-                    ${dark ? "text-[#a9e0fc]" : "text-blue-600"}`}
-                  >
-                    {isSignUp
-                      ? "Already have an account? Sign In"
-                      : "Don't have an account? Create one"}
-                  </button>
-                </div>
-              )}
+              <div className="text-center mt-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSignUp(!isSignUp);
+                    setError("");
+                    setMessage("");
+                  }}
+                  className={`text-xs font-medium hover:underline transition-colors cursor-pointer
+                  ${dark ? "text-[#a9e0fc]" : "text-blue-600"}`}
+                >
+                  {isSignUp
+                    ? "Already have an account? Sign In"
+                    : "Don't have an account? Create one"}
+                </button>
+              </div>
             </div>
           )}
         </div>
