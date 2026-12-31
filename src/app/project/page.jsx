@@ -17,7 +17,20 @@ const GithubIcon = (props) => (
 function normalizeExternalUrl(value) {
   const trimmed = value?.trim();
   if (!trimmed) return "";
-  if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^https?:\/[^/]/i.test(trimmed)) {
+    return trimmed.replace(/^(https?:)\/+/, "$1//");
+  }
+  if (/^(mailto:|tel:|#)/i.test(trimmed)) return trimmed;
+  const withoutLeadingSlash = trimmed.replace(/^\/+/, "");
+  return `https://${withoutLeadingSlash}`;
+}
+
+function normalizeImageSrc(value) {
+  const trimmed = value?.trim();
+  if (!trimmed) return "/assest/Medicare.png";
+  if (/^(data:image\/|https?:\/\/|\/)/i.test(trimmed)) return trimmed;
+  if (/^assest\//i.test(trimmed)) return `/${trimmed}`;
   return `https://${trimmed}`;
 }
 
@@ -249,7 +262,7 @@ export default function ProjectsPage() {
                                 <div className="relative h-44 sm:h-48 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#232933] via-[#151a22] to-[#0b0e14] flex items-center justify-center select-none border border-white/10">
                                   {project.isEmbedImage ? (
                                     <img
-                                      src={project.image}
+                                      src={normalizeImageSrc(project.image)}
                                       alt={project.title}
                                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />

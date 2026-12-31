@@ -131,11 +131,35 @@ export default function Header() {
     },
   ];
 
-  // Strip unwanted #home hash if present in URL
+  // Scroll cleanly to section on cross-page hash navigation and keep domain URL clean
   useEffect(() => {
-    if (isHome && typeof window !== "undefined" && window.location.hash === "#home") {
-      window.history.replaceState(null, "", "/");
-    }
+    if (!isHome || typeof window === "undefined") return;
+
+    const cleanSectionHash = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+
+      const sectionId = hash.slice(1);
+      if (sectionId && sectionId !== "home") {
+        setActiveSection(sectionId);
+        const scrollToTarget = () => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+          }
+        };
+        requestAnimationFrame(scrollToTarget);
+        setTimeout(() => {
+          window.history.replaceState(null, "", "/");
+        }, 450);
+      } else {
+        window.history.replaceState(null, "", "/");
+      }
+    };
+
+    cleanSectionHash();
+    window.addEventListener("hashchange", cleanSectionHash);
+    return () => window.removeEventListener("hashchange", cleanSectionHash);
   }, [isHome]);
 
   const handleNavClick = (e, link) => {

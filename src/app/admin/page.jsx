@@ -41,8 +41,13 @@ const ADMIN_EMAIL = "shimul181163@gmail.com";
 function normalizeExternalUrl(value) {
   const trimmed = value?.trim();
   if (!trimmed) return "";
-  if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^https?:\/[^/]/i.test(trimmed)) {
+    return trimmed.replace(/^(https?:)\/+/, "$1//");
+  }
+  if (/^(mailto:|tel:|#)/i.test(trimmed)) return trimmed;
+  const withoutLeadingSlash = trimmed.replace(/^\/+/, "");
+  return `https://${withoutLeadingSlash}`;
 }
 
 export default function AdminPage() {
